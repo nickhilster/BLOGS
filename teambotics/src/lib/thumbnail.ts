@@ -21,6 +21,7 @@ const CUSTOM_THUMBNAILS: Record<string, string> = {
   'ai-adoption-personalized-learning':   '/thumbnails/ai-adoption-personalized-learning.svg',
   'training-exclusion-is-not-data-protection': '/thumbnails/training-exclusion-is-not-data-protection.svg',
   'software-should-give-your-team-more-time-with-people': '/thumbnails/software-should-give-your-team-more-time-with-people.svg',
+  'when-the-agent-becomes-the-interface': '/thumbnails/when-the-agent-becomes-the-interface.svg',
   'herding-cats-better-teams':        '/thumbnails/herding-cats-better-teams.svg',
   'curiosity-is-the-engine':          '/thumbnails/curiosity-is-the-engine.svg',
   'ai-needs-practitioners-not-just-operators': '/thumbnails/ai-needs-practitioners-not-just-operators.svg',

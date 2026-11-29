@@ -1,6 +1,7 @@
 import { curiosityIsTheEngineContent } from './curiosity-is-the-engine';
 import { kindOnesPost } from './kind-ones';
 import { herdingCatsContent } from './herding-cats';
+import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface';
 
 const agentAgnosticSetupContent = String.raw`# Give Every Agent the Same Map
 
@@ -1611,6 +1612,17 @@ That is why the future of AI literacy is not primarily about prompts.
 It is about learning to operate systems that can read far more than we can, without surrendering the judgment required to decide what any of it means.`;
 
 export const staticBlogPosts: StaticBlogPost[] = [
+  {
+    id: 'static-when-the-agent-becomes-the-interface',
+    slug: 'when-the-agent-becomes-the-interface',
+    title: 'When the Agent Becomes the Interface, What Is the Operating System For?',
+    excerpt: 'If an assistant can operate across applications, which part of the system should hold the context, enforce permission, and verify what happened? KinOS starts with that practical question.',
+    content: agentBecomesTheInterfaceContent,
+    author: 'Nikhil Khedkar',
+    tags: ['kinos', 'ai-agents', 'operating-systems', 'human-agency', 'ai-practice'],
+    cover_image_url: '/thumbnails/when-the-agent-becomes-the-interface.svg',
+    published_at: '2026-11-29T23:00:00.000Z',
+  },
   {
     id: 'static-herding-cats-better-teams',
     slug: 'herding-cats-better-teams',
