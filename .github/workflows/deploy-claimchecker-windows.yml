@@ -1,3 +1,4 @@
+# Phase 3 pilot: prove the Windows service symlink-right fix.
 name: Deploy ClaimChecker Blog (Windows)
 
 on:
