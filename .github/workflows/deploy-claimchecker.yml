@@ -2,11 +2,6 @@ name: Deploy ClaimChecker Blog
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'claimchecker/**'
-      - '.github/workflows/deploy-claimchecker.yml'
 
 concurrency:
   group: claimchecker-blog-production
