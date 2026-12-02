@@ -2,6 +2,7 @@ import { curiosityIsTheEngineContent } from './curiosity-is-the-engine';
 import { kindOnesPost } from './kind-ones';
 import { herdingCatsContent } from './herding-cats';
 import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface';
+import { certificationsHalfLifeContent } from './certifications-half-life';
 
 const agentAgnosticSetupContent = String.raw`# Give Every Agent the Same Map
 
@@ -1612,6 +1613,17 @@ That is why the future of AI literacy is not primarily about prompts.
 It is about learning to operate systems that can read far more than we can, without surrendering the judgment required to decide what any of it means.`;
 
 export const staticBlogPosts: StaticBlogPost[] = [
+  {
+    id: 'static-certifications-now-have-a-half-life',
+    slug: 'certifications-now-have-a-half-life',
+    title: 'Certifications now have a half-life. Hire — and buy — accordingly.',
+    excerpt: "Something structural changed in professional certification this year, and most hiring and procurement processes haven't caught up. We re-checked our own year-old roadmap against the vendors' live catalogues. Almost none of it still exists.",
+    content: certificationsHalfLifeContent,
+    author: 'Nikhil Khedkar',
+    tags: ['certification', 'hiring', 'procurement', 'ai-platforms', 'enterprise-ai'],
+    cover_image_url: '/thumbnails/certifications-now-have-a-half-life.svg',
+    published_at: '2026-12-02T15:30:00-05:00',
+  },
   {
     id: 'static-not-yet',
     slug: 'not-yet',
