@@ -3,6 +3,7 @@ import { kindOnesPost } from './kind-ones';
 import { herdingCatsContent } from './herding-cats';
 import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface';
 import { certificationsHalfLifeContent } from './certifications-half-life';
+import { a11yToAgentsContent } from './a11y-to-agents';
 
 const agentAgnosticSetupContent = String.raw`# Give Every Agent the Same Map
 
@@ -1851,6 +1852,17 @@ If you are wondering who the right person is and whether you can get a real conv
     tags: ['human-ai-systems', 'agentic-ai', 'product-design', 'trust', 'frontline-teams'],
     cover_image_url: '/thumbnails/help-is-a-function-not-a-destination.svg',
     published_at: '2026-10-08T00:00:00.000Z',
+  },
+  {
+    id: 'static-accessibility-is-agent-infrastructure',
+    slug: 'accessibility-is-agent-infrastructure',
+    title: 'Accessibility Is Infrastructure for People—and the Agents Acting for Them',
+    excerpt: 'Accessible interfaces can make software more legible to AI agents. Agent access is not a substitute for human accessibility or permission to act.',
+    content: a11yToAgentsContent,
+    author: 'TeamBotics',
+    tags: ['accessibility', 'agentic-ai', 'human-ai-systems', 'product-design', 'trust'],
+    cover_image_url: null,
+    published_at: '2026-12-03T16:00:00.000Z',
   },
   {
     id: 'static-ai-should-not-replace-care',
