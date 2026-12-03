@@ -24,7 +24,7 @@ We want to ask a different question.
 
 **What kind of intelligence do we want people to live and work with?**
 
-Because the smartest system in the room isn't necessarily the one that makes the room a better place.
+**Because the smartest system in the room isn't necessarily the one that makes the room a better place.**
 
 ## A healthcare companion named Baymax
 
@@ -132,13 +132,13 @@ Sometimes it's acknowledging that the agent doesn't know.
 
 And sometimes it's doing nothing at all.
 
-We don't want agents that merely sound kind.
+**We don't want agents that merely sound kind.**
 
-We want systems whose behaviour demonstrates care.
+**We want systems whose behaviour demonstrates care.**
 
 ## Engineering kindness
 
-If kindness is to become a meaningful quality of software, we need to make it observable and testable.
+**If kindness is to become a meaningful quality of software, we need to make it observable and testable.**
 
 At Teambotics, we're exploring several principles.
 
@@ -164,7 +164,7 @@ But initiative must exist within clear permissions.
 
 A good agent knows the difference between being authorized to research a purchase and being authorized to make one.
 
-The objective is less friction, not less human control.
+**The objective is less friction, not less human control.**
 
 ### Tell the truth, especially when it's inconvenient
 
@@ -174,7 +174,7 @@ It should be able to explain what it knows, where its information came from, and
 
 If it makes a mistake, it should acknowledge the error and support correction.
 
-An agent's confidence should never substitute for evidence.
+**An agent's confidence should never substitute for evidence.**
 
 ### Respect people's time and attention
 
@@ -194,7 +194,7 @@ It should provide appropriate evidence of what happened.
 
 When actions have consequences, humans need ways to inspect decisions, understand failures, correct mistakes, and retain control.
 
-Accountability is not an optional feature of trustworthy intelligence.
+**Accountability is not an optional feature of trustworthy intelligence.**
 
 It's part of the experience.
 

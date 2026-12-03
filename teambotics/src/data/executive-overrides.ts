@@ -6,12 +6,12 @@ The issue isn't that the data is absent — it's that it's trapped.
 
 It lives in PDFs, shared drives, CSV exports, emails, scanned forms, disconnected systems, technician notes, and legacy reporting tools. It is technically available but operationally inaccessible. People know the information exists somewhere, but finding it requires memory, relationships, patience, and time.
 
-That's a decision-speed problem, not a storage problem.
+**That's a decision-speed problem, not a storage problem.**
 
 For C-suite leaders, the strategic question is no longer whether the organization has enough operational data for AI. The better question is whether the organization can convert that data into faster decisions, lower risk, better continuity, and measurable operating advantage.
 
 > [!KEY]
-> The next AI advantage will not come only from new data. It will come from making existing operational knowledge usable at the moment work happens.
+> **The next AI advantage will not come only from new data. It will come from making existing operational knowledge usable at the moment work happens.**
 
 ## Your archive is an underused balance-sheet asset
 
@@ -42,21 +42,21 @@ Properly implemented, RAG becomes a layer between people and institutional knowl
 
 These are not generic AI questions. They are operating questions. They affect downtime, quality, safety, compliance, cost, training, and customer experience.
 
-The executive value of RAG is that it converts fragmented historical information into a searchable decision-support layer. That layer does not replace human judgment. It shortens the path to the evidence humans need.
+The executive value of RAG is that it converts fragmented historical information into a searchable decision-support layer. **That layer does not replace human judgment. It shortens the path to the evidence humans need.**
 
 ## The highest-value data is usually closest to the work
 
 Not all data deserves the same priority. Executive teams should resist the instinct to begin with the biggest data lake or the cleanest reporting dashboard. The best starting point is usually the corpus closest to recurring operational decisions.
 
-**Maintenance and fault logs** are often the highest-value source because they contain accumulated diagnostic knowledge. They reveal failure modes, attempted interventions, environmental conditions, downtime patterns, recurring issues, and the judgment of experienced technicians.
+Maintenance and fault logs are often the highest-value source because they contain accumulated diagnostic knowledge. They reveal failure modes, attempted interventions, environmental conditions, downtime patterns, recurring issues, and the judgment of experienced technicians.
 
-**Quality inspection records** connect defects to process conditions. Over time, they can expose patterns that are difficult to see in isolated reports: recurring supplier issues, shift variation, equipment drift, calibration problems, or upstream conditions that predict downstream failure.
+Quality inspection records connect defects to process conditions. Over time, they can expose patterns that are difficult to see in isolated reports: recurring supplier issues, shift variation, equipment drift, calibration problems, or upstream conditions that predict downstream failure.
 
-**Incident and near-miss reports** are particularly valuable in regulated or safety-sensitive environments. They can reveal weak signals before they become major events. A retrieval layer that helps teams compare current risks against prior incidents creates practical risk intelligence, not just better search.
+Incident and near-miss reports are particularly valuable in regulated or safety-sensitive environments. They can reveal weak signals before they become major events. A retrieval layer that helps teams compare current risks against prior incidents creates practical risk intelligence, not just better search.
 
-**Shift handover notes** are often messy, informal, and inconsistent. That is exactly why they matter. They contain context that structured systems miss: unusual noise, hesitation, intuition, informal workarounds, and observations that never become official records.
+Shift handover notes are often messy, informal, and inconsistent. That is exactly why they matter. They contain context that structured systems miss: unusual noise, hesitation, intuition, informal workarounds, and observations that never become official records.
 
-**SOPs and work instructions** are the foundation. They define how work is supposed to happen. When connected to a retrieval layer, they become more than compliance documents; they become operational guidance available at the point of need.
+SOPs and work instructions are the foundation. They define how work is supposed to happen. When connected to a retrieval layer, they become more than compliance documents; they become operational guidance available at the point of need.
 
 > [!WARNING]
 > The most useful operational knowledge is often not the cleanest. It is the information written closest to the moment of work.
@@ -67,13 +67,13 @@ Executives often hear that AI requires clean, normalized, perfectly governed dat
 
 For operational retrieval, the starting threshold is different.
 
-The first goal is findable, source-grounded data — perfect data can come later.
+**The first goal is findable, source-grounded data — perfect data can come later.**
 
 Modern retrieval systems can work with imperfect records, inconsistent language, partial notes, document fragments, and legacy files. That does not mean quality is irrelevant. It means the organization can start extracting value before a multi-year data-cleanup programme is complete.
 
 This distinction is important. Waiting for perfect data often becomes a reason to defer action. A better approach is to begin with a bounded, high-value corpus, measure retrieval quality, identify gaps, and improve the data as usage exposes where the knowledge base is weak.
 
-In other words, the AI system becomes both a retrieval tool and a knowledge-quality audit.
+**In other words, the AI system becomes both a retrieval tool and a knowledge-quality audit.**
 
 If the system cannot answer a question leadership expected it to answer, that is useful. It reveals a documentation gap, governance gap, ownership gap, or process-memory gap.
 
@@ -90,7 +90,7 @@ The metric should be chosen before the pilot begins.
 
 A strong first pilot can be measured against simple operational baselines: time to find the right record, time to prepare an incident brief, time to resolve a recurring fault, percentage of questions answered with source citations, reduction in repeated escalations, or number of knowledge gaps identified.
 
-The point is to prove that access to operational history changes the speed and quality of work — not to prove that AI is impressive.
+**The point is to prove that access to operational history changes the speed and quality of work — not to prove that AI is impressive.**
 
 ## A practical executive starting point
 
@@ -110,7 +110,7 @@ The sequence is straightforward:
 6. Measure time saved, answer quality, and unresolved knowledge gaps.
 7. Expand only after the first corpus proves value.
 
-This approach avoids the two most common failure modes: overbuilding before value is proven, and under-governing before users begin relying on answers.
+**This approach avoids the two most common failure modes: overbuilding before value is proven, and under-governing before users begin relying on answers.**
 
 > [!TIP]
 > Start with one corpus, one workflow, one team, and one measurable business outcome.
@@ -125,7 +125,7 @@ The governance model does not need to be heavy, but it does need to be explicit.
 
 A maintenance technician asking for historical fault patterns is a different risk profile than an AI system recommending a safety decision. A customer service agent retrieving an approved SOP is different from a system generating a legal interpretation. A manager reviewing incident trends is different from an automated compliance decision.
 
-The control level should match the consequence of the use case.
+**The control level should match the consequence of the use case.**
 
 This is how organizations move quickly without becoming reckless.
 
@@ -137,7 +137,7 @@ That means capturing work as it happens. Preserving context. Making records find
 
 AI makes this discipline more valuable because it changes what can be done with the archive.
 
-A passive archive is a cost center; a searchable, governed, source-grounded operational knowledge layer is an asset.
+**A passive archive is a cost center; a searchable, governed, source-grounded operational knowledge layer is an asset.**
 
 The companies that build this layer now will have an advantage that is difficult to buy later: years of proprietary operating history ready to support better decisions, faster onboarding, stronger compliance, and more resilient execution.
 

@@ -37,7 +37,7 @@ Of course, real organizations don't operate through unrestricted conversations b
 
 But those structures have costs of their own.
 
-We build organizations to coordinate work, then spend an extraordinary amount of effort coordinating the organizations.
+**We build organizations to coordinate work, then spend an extraordinary amount of effort coordinating the organizations.**
 
 At some point, shouldn't we ask whether there's a better way?
 
@@ -149,7 +149,7 @@ The answer requires measurement.
 
 Not credentials. Not enthusiasm. Not the number of agents. Not the prestige of the tools.
 
-Measure defects, rework, delivery time, cost, user outcomes, security, recovery, and the amount of human attention required.
+**Measure defects, rework, delivery time, cost, user outcomes, security, recovery, and the amount of human attention required.**
 
 **If the smaller team consistently produces better outcomes, why would we insist on the larger one?**
 
@@ -173,9 +173,9 @@ Agents can misunderstand objectives. They can work from outdated information, pr
 
 They can even reinforce one another's mistakes.
 
-Giving five agents the same incorrect assumption doesn't create five independent confirmations. It creates five opportunities to reproduce the same error.
+**Giving five agents the same incorrect assumption doesn't create five independent confirmations. It creates five opportunities to reproduce the same error.**
 
-The difference is that much of an agent team's coordination can be designed explicitly.
+**The difference is that much of an agent team's coordination can be designed explicitly.**
 
 We can give agents bounded roles, shared context, defined tools, structured outputs, evidence requirements, and clear rules about when they must stop.
 
@@ -217,7 +217,7 @@ This isn't simply automation.
 
 It's organizational design.
 
-The human role changes from continuously directing activity toward defining purpose, establishing boundaries, evaluating outcomes, and improving the system.
+**The human role changes from continuously directing activity toward defining purpose, establishing boundaries, evaluating outcomes, and improving the system.**
 
 And an important distinction remains: human authority does not require pretending humans possess superior knowledge in every domain.
 
@@ -253,7 +253,7 @@ It would be dishonest to ignore the possibility of displacement. Organizations c
 
 They can also use those improvements to lower the cost of starting a business, give small organizations access to capabilities once reserved for large enterprises, improve services, and remove repetitive work from people's lives.
 
-The technology does not make that choice for us.
+**The technology does not make that choice for us.**
 
 And reducing a team's headcount doesn't automatically improve working conditions. Three overwhelmed humans supervising dozens of poorly designed agents is not an inspiring vision of the future.
 
@@ -295,7 +295,7 @@ Sometimes a simple tool is better than an autonomous system. Sometimes a convers
 
 The goal isn't to maximize automation any more than it should be to maximize headcount.
 
-The goal is to create the smallest, most capable, most accountable system that can reliably serve the people depending on it.
+**The goal is to create the smallest, most capable, most accountable system that can reliably serve the people depending on it.**
 
 And that system may contain fewer humans, more agents, better software, or simply fewer unnecessary tasks.
 
