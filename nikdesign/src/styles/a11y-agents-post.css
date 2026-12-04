@@ -1,0 +1,181 @@
+/* Be an A11y to the Agents — a dark techno-utopia treatment: deep space-navy
+   ground, luminous cyan/mint/violet light, glass surfaces and orbit rings.
+   Optimistic machine-age glow, not dystopian grit. */
+body:has(.a11y-agents-post) {
+  color-scheme: dark;
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  background: #060a17;
+}
+
+body:has(.a11y-agents-post) .site-header {
+  border-bottom: 1px solid rgba(103, 232, 249, 0.18);
+}
+
+body:has(.a11y-agents-post) .site-nav a:hover,
+body:has(.a11y-agents-post) .site-nav a:focus-visible,
+body:has(.a11y-agents-post) .site-footer__links a:hover {
+  color: #67e8f9;
+}
+
+.a11y-agents-post {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+  background-image:
+    radial-gradient(52rem 30rem at 85% -6%, rgba(167, 139, 250, 0.16), transparent 62%),
+    radial-gradient(46rem 28rem at 8% 4%, rgba(34, 211, 238, 0.14), transparent 60%),
+    radial-gradient(60rem 40rem at 50% 112%, rgba(52, 211, 153, 0.08), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+/* --- Hero: a glass panel lit from inside --- */
+.a11y-agents-post .a11y-hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background: linear-gradient(160deg, rgba(19, 27, 54, 0.88), rgba(10, 16, 34, 0.92));
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 1.6rem;
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.12), 0 24px 70px rgba(2, 6, 18, 0.65),
+    0 0 90px rgba(34, 211, 238, 0.10);
+}
+
+.a11y-hero .post-kicker {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: #a5f3fc;
+  font-family: "JetBrains Mono", "SFMono-Regular", monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.a11y-hero h1 {
+  margin-top: 1.3rem;
+  max-width: 14ch;
+  background: linear-gradient(94deg, #e8f1ff 20%, #67e8f9 52%, #34d399 78%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: "Space Grotesk", "Helvetica Neue", sans-serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.a11y-hero .post-dek {
+  margin-top: 1.4rem;
+  max-width: 38ch;
+  color: #c3d2ee;
+  font-family: "Space Grotesk", "Helvetica Neue", sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Orbit rings — the utopia is a system in balance. */
+.a11y-hero__orbit {
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(103, 232, 249, 0.30);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.a11y-hero__orbit::before {
+  content: "";
+  position: absolute;
+  inset: 52px;
+  border: 1px dashed rgba(167, 139, 250, 0.40);
+  border-radius: 50%;
+}
+
+.a11y-hero__orbit span {
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 14px 3px rgba(52, 211, 153, 0.75);
+}
+
+@media (max-width: 640px) {
+  .a11y-hero__orbit {
+    opacity: 0.5;
+    right: -120px;
+    top: -120px;
+  }
+}
+
+/* --- Prose --- */
+.a11y-agents-post .post-body {
+  color: #dbe6fb;
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  font-size: 1.13rem;
+  line-height: 1.78;
+}
+
+.a11y-agents-post .post-body h2 {
+  margin-top: 3.6rem;
+  padding-bottom: 0.55rem;
+  background: linear-gradient(to top, rgba(34, 211, 238, 0.35) 0 0.30em, transparent 0.30em);
+  color: #eef4ff;
+  font-family: "Space Grotesk", "Helvetica Neue", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.a11y-agents-post .post-body h3 {
+  color: #a5f3fc;
+  font-family: "Space Grotesk", "Helvetica Neue", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Flowrite anchors carry the cyan signal light. */
+.a11y-agents-post .post-body p strong,
+.a11y-agents-post .post-body li strong {
+  background: linear-gradient(to top, transparent 60%, rgba(34, 211, 238, 0.30) 60%);
+  color: #f2f8ff;
+  font-weight: 600;
+}
+
+.a11y-agents-post .post-body a {
+  color: #67e8f9;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.a11y-agents-post .post-body blockquote {
+  margin: 2.2rem 0;
+  padding: 1.4rem 1.6rem;
+  background: rgba(19, 27, 54, 0.65);
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-left: 6px solid #a78bfa;
+  border-radius: 1.2rem;
+  color: #e8f1ff;
+}
+
+.a11y-agents-post .post-body code {
+  font-family: "JetBrains Mono", "SFMono-Regular", monospace;
+  color: #a5f3fc;
+}
+
+.a11y-agents-post ::selection {
+  background: #22d3ee;
+  color: #04121a;
+}
