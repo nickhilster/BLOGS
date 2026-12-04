@@ -1,0 +1,160 @@
+/* The Wispr post borrows Wispr Flow's own visual language — cream canvas,
+   near-black ink, Figtree type with EB Garamond italic accents, pastel
+   lavender/periwinkle chips and pill geometry — turned on its subject. */
+body:has(.wispr-post) {
+  color-scheme: light;
+  font-family: "Figtree", "Helvetica Neue", sans-serif;
+  background: #ffffeb;
+}
+
+body:has(.wispr-post) .site-header {
+  border-bottom: 1px solid #e4e4d0;
+}
+
+body:has(.wispr-post) .site-nav a:hover,
+body:has(.wispr-post) .site-nav a:focus-visible,
+body:has(.wispr-post) .site-footer__links a:hover {
+  color: #2d40ea;
+}
+
+.wispr-post {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* --- Hero: a cream card in Wispr's own geometry --- */
+.wispr-post .wispr-hero {
+  position: relative;
+  width: 100%;
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background: #fffdf9;
+  border: 1px solid #e4e4d0;
+  border-radius: 2rem;
+}
+
+.wispr-hero .post-kicker {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: #f0d7ff;
+  color: #1a1a1a;
+  font-family: "Figtree", "Helvetica Neue", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.wispr-hero h1 {
+  margin-top: 1.3rem;
+  max-width: 12ch;
+  color: #1a1a1a;
+  font-family: "Figtree", "Helvetica Neue", sans-serif;
+  font-size: clamp(2.9rem, 5.5vw, 4.9rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+}
+
+.wispr-hero .post-dek {
+  margin-top: 1.4rem;
+  max-width: 34ch;
+  color: #1a1a1a;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* The toggle itself — switched on, for now. */
+.wispr-hero__toggle {
+  position: absolute;
+  right: clamp(1.6rem, 4vw, 3rem);
+  bottom: clamp(1.6rem, 4vw, 2.6rem);
+  width: 92px;
+  height: 52px;
+  border-radius: 999px;
+  background: #e4e4d0;
+  box-shadow: inset 0 2px 6px rgba(26, 26, 26, 0.18);
+}
+
+.wispr-hero__toggle span {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #2d40ea;
+  box-shadow: 0 0 0 6px rgba(240, 215, 255, 0.65), 0 4px 10px rgba(26, 26, 26, 0.25);
+}
+
+@media (max-width: 640px) {
+  .wispr-hero__toggle {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 1.8rem;
+  }
+}
+
+/* --- Prose --- */
+.wispr-post .post-body {
+  color: #1a1a1a;
+  font-family: "Figtree", "Helvetica Neue", sans-serif;
+  font-size: 1.13rem;
+  line-height: 1.75;
+}
+
+.wispr-post .post-body h2 {
+  margin-top: 3.6rem;
+  padding-bottom: 0.55rem;
+  background: linear-gradient(to top, #f0d7ff 0 0.32em, transparent 0.32em);
+  color: #1a1a1a;
+  font-family: "Figtree", "Helvetica Neue", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.wispr-post .post-body h3 {
+  color: #034f46;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Flowrite anchors get Wispr's soft lavender marker wash. */
+.wispr-post .post-body p strong,
+.wispr-post .post-body li strong {
+  background: linear-gradient(to top, transparent 58%, rgba(240, 215, 255, 0.9) 58%);
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.wispr-post .post-body a {
+  color: #2d40ea;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.wispr-post .post-body blockquote {
+  margin: 2.2rem 0;
+  padding: 1.4rem 1.6rem;
+  background: #fffdf9;
+  border: 1px solid #e4e4d0;
+  border-left: 6px solid #034f46;
+  border-radius: 1.5rem;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.wispr-post ::selection {
+  background: #f0d7ff;
+  color: #1a1a1a;
+}

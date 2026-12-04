@@ -7,6 +7,7 @@ export const fontPairingKeys = [
   'technical-mono',
   'typewriter-field',
   'signal-mono',
+  'wispr-flow',
 ] as const
 
 export type FontPairingKey = (typeof fontPairingKeys)[number]
@@ -50,6 +51,11 @@ const FONT_PAIRINGS: Record<FontPairingKey, FontPairing> = {
     display: '"Special Elite", Consolas, monospace',
     body: '"Inter", "Helvetica Neue", sans-serif',
     mono: '"Courier Prime", Consolas, monospace',
+  },
+  'wispr-flow': {
+    display: '"Figtree", "Helvetica Neue", sans-serif',
+    body: '"Figtree", "Helvetica Neue", sans-serif',
+    mono: '"JetBrains Mono", "SFMono-Regular", monospace',
   },
   'signal-mono': {
     display: '"JetBrains Mono", "SFMono-Regular", monospace',

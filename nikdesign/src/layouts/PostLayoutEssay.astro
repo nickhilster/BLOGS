@@ -5,6 +5,7 @@ import '../styles/muse-post.css'
 import '../styles/human-systems-post.css'
 import '../styles/ralph-credits-post.css'
 import '../styles/fragile-ware-post.css'
+import '../styles/wispr-post.css'
 
 const { post, Content } = Astro.props
 const { theme, styleVars, heroMotion } = resolvePostIdentity(post)
@@ -14,6 +15,7 @@ const isMuse = post.slug === 'open-letter-to-meta-about-muse'
 const isHumanSystems = post.slug === 'designing-for-humans-before-we-know-the-ending'
 const isReverence = post.slug === 'why-i-apologize-to-artificial-intelligence'
 const isRalphCredits = post.slug === 'never-gonna-skip-your-credits'
+const isWispr = post.slug === 'the-2-billion-dollar-toggle'
 ---
 
 <BaseLayout
@@ -42,8 +44,8 @@ const isRalphCredits = post.slug === 'never-gonna-skip-your-credits'
     </div>
   )}
 
-  <main class:list={["post-shell", "post-shell--essay", { "doorway-post": isDoorway, "belief-post": isBelief, "muse-post": isMuse, "human-post": isHumanSystems, "reverence-post": isReverence, "ralph-credits-post": isRalphCredits }]}>
-    <header class:list={["post-hero", { "doorway-hero": isDoorway, "belief-hero": isBelief, "muse-hero": isMuse, "human-hero": isHumanSystems, "reverence-hero": isReverence }]} data-motion={heroMotion}>
+  <main class:list={["post-shell", "post-shell--essay", { "doorway-post": isDoorway, "belief-post": isBelief, "muse-post": isMuse, "human-post": isHumanSystems, "reverence-post": isReverence, "ralph-credits-post": isRalphCredits, "wispr-post": isWispr }]}>
+    <header class:list={["post-hero", { "doorway-hero": isDoorway, "belief-hero": isBelief, "muse-hero": isMuse, "human-hero": isHumanSystems, "reverence-hero": isReverence, "wispr-hero": isWispr }]} data-motion={heroMotion}>
       {isDoorway && <div class="doorway-hero__door" aria-hidden="true"><span></span></div>}
       {isBelief && (
         <div class="belief-hero__constellation" aria-hidden="true">
@@ -116,7 +118,8 @@ const isRalphCredits = post.slug === 'never-gonna-skip-your-credits'
           <span>Goa</span><i></i><span>Stories</span><i></i><span>Memory</span><i></i><span>Meaning</span>
         </div>
       )}
-    </header>
+    {isWispr && <div class="wispr-hero__toggle" aria-hidden="true"><span></span></div>}
+  </header>
     <article class="post-body prose"><Content /></article>
   </main>
 
