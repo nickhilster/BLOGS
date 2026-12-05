@@ -1,3 +1,4 @@
+import { black2027Content } from './black-2027';
 import { curiosityIsTheEngineContent } from './curiosity-is-the-engine';
 import { kindOnesPost } from './kind-ones';
 import { herdingCatsContent } from './herding-cats';
@@ -1614,6 +1615,17 @@ That is why the future of AI literacy is not primarily about prompts.
 It is about learning to operate systems that can read far more than we can, without surrendering the judgment required to decide what any of it means.`;
 
 export const staticBlogPosts: StaticBlogPost[] = [
+  {
+    id: 'static-black-2027',
+    slug: 'black-2027',
+    title: 'Black 2027',
+    excerpt: 'Why the next enterprise transformation must be about surviving AI, not merely adopting it. A case for strategic disintegration, secure workflows, digital sovereignty and independently verified cybersecurity.',
+    content: black2027Content,
+    author: 'TeamBotics Inc.',
+    tags: ['cybersecurity', 'enterprise-ai', 'ai-governance', 'digital-transformation', 'product-design', 'applied-ai'],
+    cover_image_url: null,
+    published_at: '2026-12-05T06:10:00-05:00',
+  },
   {
     id: 'static-certifications-now-have-a-half-life',
     slug: 'certifications-now-have-a-half-life',
