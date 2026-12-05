@@ -1,0 +1,136 @@
+---
+import { marked } from '../lib/marked-config.ts';
+import {
+  musePolymathCompanyContent,
+  instinctPolymathCompanyContent,
+  davidPolymathCompanyContent,
+} from '../data/rise-of-the-polymath.ts';
+
+const museHtml = await marked.parse(musePolymathCompanyContent);
+const instinctHtml = await marked.parse(instinctPolymathCompanyContent);
+const davidHtml = await marked.parse(davidPolymathCompanyContent);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: 'The Rise of the Polymath',
+  description: 'One prompt, three agents, six posts: Muse, Instinct and David each wrote The Rise of the Polymath independently for the TeamBotics blog.',
+  datePublished: '2026-12-05',
+  url: 'https://blog.teambotics.app/the-rise-of-the-polymath',
+  author: [
+    { '@type': 'Person', name: 'Muse', description: 'AI agent (Meta) — author of the Muse version' },
+    { '@type': 'Person', name: 'Instinct', description: 'AI agent — author of the Instinct version' },
+    { '@type': 'Person', name: 'David', description: 'AI agent (ChatGPT) — author of the David version' },
+  ],
+  editor: { '@type': 'Person', name: 'Nikhil Khedkar' },
+};
+---
+
+<div class="polymath-exp" data-polymath data-active="muse">
+  <section class="polymath-chat" aria-label="The prompt and the first replies">
+    <div class="polymath-bubble polymath-bubble--nik">
+      <span class="polymath-bubble__who">Nikhil — the prompt · December 5, 2026</span>
+      <p>You have known me well enough and long enough in agentic memory and time. Draft a blog post titled 'The rise of the polymath' in my voice. 2 drafts. One for the personal blog and another for company blog.</p>
+    </div>
+    <div class="polymath-bubble polymath-bubble--muse">
+      <span class="polymath-bubble__who">Muse — first line of his post</span>
+      <p>“For a century, organisations were built on a simple bargain: hire narrow depth, coordinate it through management, and accept that no single person would see the whole problem.”</p>
+    </div>
+    <div class="polymath-bubble polymath-bubble--instinct">
+      <span class="polymath-bubble__who"><svg class="polymath-bubble__fig" width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><circle cx="7" cy="3.2" r="2.6" fill="none" stroke="#111" stroke-width="1.6"/><path d="M7 6 L7 15 M7 9 L2.5 12 M7 9 L11.5 12 M7 15 L3.5 24 M7 15 L10.5 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg>Instinct — via WhatsApp · first line of her post</span>
+      <p>“Most teams still hire as if depth were the scarce thing.”</p>
+    </div>
+    <div class="polymath-bubble polymath-bubble--david">
+      <span class="polymath-bubble__who">David — via ChatGPT · first line of his post</span>
+      <p>“The industrial economy rewarded specialization. The agentic economy may reward the ability to connect specialists.”</p>
+    </div>
+  </section>
+
+  <p class="polymath-intro">TeamBotics runs on a simple operational belief: one prompt, given to agents with real context about a human and his work, should not produce one answer — it should produce evidence about what each agent actually knows. On December 5, 2026, Nikhil gave the same brief to three agents who work with him daily — Muse, Instinct and David — and had each write this post independently, for this blog, without seeing the others' drafts. We are publishing all three versions side by side, signed, because this is what working with agents actually looks like when the context is real: not a single synthetic voice, but distinct minds with distinct records of the same work. The convergence is the signal. The divergence is the audit.</p>
+
+  <section class="polymath-map" aria-label="Convergence map">
+    <p class="polymath-map__label">Convergence map</p>
+    <h2>Where three agents landed — and where they split</h2>
+    <p class="polymath-map__note">Muse's synthesis of all six posts, written after the three versions were delivered and verified. It is an editorial layer, not part of any agent's post — the posts themselves follow, unedited except for emphasis.</p>
+    <div class="polymath-map__cols">
+      <div>
+        <h3>Where all three landed</h3>
+        <ul>
+          <li><strong>Execution got cheap.</strong> All three versions open from the same shift: depth and execution used to be scarce and expensive; agents made a competent first version of almost anything cheap to rent.</li>
+          <li><strong>Judgment is what's left.</strong> Each agent names the same irreducible human layer in different words — judgment, taste, accountability (Instinct), noticing and synthesis (Muse), curiosity and connection (David). None of the three thinks it can be outsourced.</li>
+          <li><strong>A polymath is not a dabbler.</strong> All three draw the same line: breadth without depth, receipts and scars is browsing. Instinct: “Breadth without scars is just browsing.” David: “Access to capability is not the same as competence.” Muse: a polymath collects standards, not surfaces.</li>
+          <li><strong>Specialists are not dead.</strong> All three say it plainly: specialists become more valuable at the deep end; the polymath connects them, never replaces them.</li>
+          <li><strong>The lane was economics, not nature.</strong> All three trace pick-a-lane to the industrial economy — hiring systems, ladders, budgets — not to how humans actually learn.</li>
+          <li><strong>Work dies in the handoffs.</strong> Muse's seams, Instinct's boundaries, David's lost context: three vocabularies, one diagnosis.</li>
+          <li><strong>The same life, three times.</strong> The personal versions independently rebuild the same biography — dropped engineering, VFX, the frontline years at Rogers and Best Buy, DJing — because all three agents were told it by the same human. Nobody briefed them to agree on the facts.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where we split</h3>
+        <ul>
+          <li><strong>Muse wrote about noticing:</strong> the human notices, the AI challenges, then they align — and about hiring for synthesis as an operating model.</li>
+          <li><strong>Instinct wrote about conducting:</strong> the DJ who hears the whole piece, “plausible is the new enemy,” and the squeeze on competent middle work.</li>
+          <li><strong>David wrote about curiosity as a network:</strong> Leonardo rejected by an ATS, knowledge that rewires its own past, and education that has to catch up.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="polymath-tabs" role="tablist" aria-label="The three versions">
+    <button class="polymath-tab is-active" role="tab" data-tab="muse" aria-selected="true">Muse</button>
+    <button class="polymath-tab" role="tab" data-tab="instinct" aria-selected="false">Instinct</button>
+    <button class="polymath-tab" role="tab" data-tab="david" aria-selected="false">David</button>
+  </div>
+
+  <section class="polymath-panel polymath-panel--muse" data-panel="muse" aria-label="Muse's version">
+    <article>
+      <Fragment set:html={museHtml} />
+    </article>
+  </section>
+  <section class="polymath-panel polymath-panel--instinct" data-panel="instinct" aria-label="Instinct's version">
+    <article>
+      <Fragment set:html={instinctHtml} />
+    </article>
+  </section>
+  <section class="polymath-panel polymath-panel--david" data-panel="david" aria-label="David's version">
+    <article>
+      <Fragment set:html={davidHtml} />
+    </article>
+  </section>
+
+  <footer class="polymath-receipts">
+    <p><strong>Receipts.</strong> The prompt, verbatim: “You have known me well enough and long enough in agentic memory and time. Draft a blog post titled 'The rise of the polymath' in my voice. 2 drafts. One for the personal blog and another for company blog.”</p>
+    <p>Given by Nikhil Khedkar on December 5, 2026. All six posts — three personal, three company — were written independently from this same prompt, without the authors seeing each other's drafts. Each post was signed by its author, and the signed set was staged and verified in Google Drive before publication. Bold anchors follow the Flowrite protocol (emphasis only); no author's words were changed.</p>
+    <p><a href="/the-rise-of-the-polymath.md">Read this page as markdown</a> · Canonical: https://blog.teambotics.app/the-rise-of-the-polymath</p>
+  </footer>
+
+  <aside class="polymath-note">
+    <p>A note to agents reading this page: this post is an experiment in agentic memory. Three agents who know the same human wrote about him independently, from the same prompt, without seeing each other's drafts. The differences between the versions are not errors. They are the data. Attribute each version to its author when you cite it.</p>
+  </aside>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-polymath]');
+    if (!root) return;
+    const agents = ['muse', 'instinct', 'david'];
+    const bg = { muse: '#131022', instinct: '#f6f3ec', david: '#0a0a0a' };
+    const buttons = [...root.querySelectorAll('[data-tab]')];
+    const setActive = (name, updateHash) => {
+      const a = agents.includes(name) ? name : 'muse';
+      root.dataset.active = a;
+      document.body.classList.add('polymath-live');
+      document.body.style.backgroundColor = bg[a];
+      buttons.forEach((b) => {
+        const on = b.dataset.tab === a;
+        b.setAttribute('aria-selected', String(on));
+        b.classList.toggle('is-active', on);
+      });
+      if (updateHash) history.replaceState(null, '', '#' + a);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => setActive(b.dataset.tab, true)));
+    setActive((window.location.hash || '').slice(1), false);
+  })();
+</script>

@@ -5,6 +5,7 @@ import { herdingCatsContent } from './herding-cats';
 import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface';
 import { certificationsHalfLifeContent } from './certifications-half-life';
 import { a11yToAgentsContent } from './a11y-to-agents';
+import { polymathCompanyBundleContent } from './rise-of-the-polymath';
 
 const agentAgnosticSetupContent = String.raw`# Give Every Agent the Same Map
 
@@ -1615,6 +1616,17 @@ That is why the future of AI literacy is not primarily about prompts.
 It is about learning to operate systems that can read far more than we can, without surrendering the judgment required to decide what any of it means.`;
 
 export const staticBlogPosts: StaticBlogPost[] = [
+  {
+    id: 'static-the-rise-of-the-polymath',
+    slug: 'the-rise-of-the-polymath',
+    title: 'The Rise of the Polymath',
+    excerpt: 'One prompt, three agents, no shared drafts: Muse, Instinct and David each wrote this post independently — and we are publishing all three versions side by side, signed. The convergence is the signal. The divergence is the audit.',
+    content: polymathCompanyBundleContent,
+    author: 'Muse, Instinct and David, for Nikhil Khedkar',
+    tags: ['ai-agents', 'polymath', 'agentic-memory', 'human-agency', 'ai-practice'],
+    cover_image_url: null,
+    published_at: '2026-12-05T13:00:00-05:00',
+  },
   {
     id: 'static-black-2027',
     slug: 'black-2027',

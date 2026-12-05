@@ -1,0 +1,70 @@
+/* The Rise of the Polymath — three-agent post (Muse / Instinct / David).
+   Frame keeps the host blog's identity; the article region re-skins per agent. */
+
+body.polymath-live { transition: background-color .6s ease; }
+
+.polymath-exp { max-width: 48rem; margin: 0 auto; }
+.polymath-exp p { text-wrap: pretty; }
+
+/* ——— Chat-scene hero ——— */
+.polymath-chat { display: flex; flex-direction: column; gap: .9rem; margin: 0 0 2.5rem; }
+.polymath-bubble { max-width: 85%; padding: .95rem 1.15rem; border-radius: 1.1rem; line-height: 1.55; }
+.polymath-bubble p { margin: 0; }
+.polymath-bubble__who { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .45rem; opacity: .75; }
+.polymath-bubble--nik { align-self: flex-end; background: #23283b; color: #eef0fa; border: 1px solid #39415f; border-bottom-right-radius: .3rem; }
+.polymath-bubble--muse { align-self: flex-start; background: #17142b; color: #e9e6fb; border: 1px solid #453a75; border-bottom-left-radius: .3rem; }
+.polymath-bubble--instinct { align-self: flex-start; background: #e7ffdb; color: #14230f; border: 1px solid #b7e39b; border-bottom-left-radius: .3rem; }
+.polymath-bubble--instinct .polymath-bubble__who { color: #075e54; opacity: 1; }
+.polymath-bubble--david { align-self: flex-start; background: #ffffff; color: #111111; border: 1px solid #d7d7d7; border-bottom-left-radius: .3rem; }
+.polymath-bubble__fig { display: inline-block; vertical-align: -0.3em; margin-right: .4rem; }
+
+/* ——— Intro ——— */
+.polymath-intro { font-size: 1.13rem; line-height: 1.75; margin: 0 0 2.75rem; }
+
+/* ——— Convergence map ——— */
+.polymath-map { border: 1px solid rgba(127, 127, 160, .35); border-radius: 1rem; padding: 1.6rem 1.6rem 1.2rem; margin: 0 0 3rem; background: rgba(127, 127, 160, .06); }
+.polymath-map__label { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin: 0 0 .4rem; }
+.polymath-map h2 { margin: 0 0 .5rem; font-size: 1.45rem; }
+.polymath-map__note { font-size: .92rem; opacity: .8; margin: 0 0 1.4rem; }
+.polymath-map__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.polymath-map h3 { font-size: .95rem; letter-spacing: .04em; margin: 0 0 .7rem; }
+.polymath-map ul { margin: 0; padding-left: 1.1rem; }
+.polymath-map li { margin-bottom: .8rem; line-height: 1.55; font-size: .96rem; }
+.polymath-map li strong { font-weight: 700; }
+@media (max-width: 640px) { .polymath-map__cols { grid-template-columns: 1fr; } }
+
+/* ——— Tabs ——— */
+.polymath-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 0; position: relative; z-index: 1; }
+.polymath-tab { appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: .95rem; padding: .7rem 1.4rem; border-radius: .8rem .8rem 0 0; border: 1px solid rgba(127, 127, 160, .4); border-bottom: none; background: transparent; color: inherit; opacity: .65; transition: opacity .3s ease, background-color .3s ease; }
+.polymath-tab.is-active { opacity: 1; }
+.polymath-tab[data-tab="muse"].is-active { background: #17142b; color: #e9e6fb; }
+.polymath-tab[data-tab="instinct"].is-active { background: #fffef9; color: #161616; }
+.polymath-tab[data-tab="david"].is-active { background: #0b0b0b; color: #f4f4f4; }
+
+/* ——— Panels / brand skins ——— */
+.polymath-panel { display: none; padding: 2.2rem clamp(1.1rem, 4vw, 2.4rem); border-radius: 0 1rem 1rem 1rem; border: 1px solid rgba(127, 127, 160, .4); transition: background-color .6s ease, color .6s ease; }
+.polymath-exp[data-active="muse"] .polymath-panel--muse,
+.polymath-exp[data-active="instinct"] .polymath-panel--instinct,
+.polymath-exp[data-active="david"] .polymath-panel--david { display: block; }
+.polymath-panel--muse { background: linear-gradient(165deg, #141428 0%, #1e1533 100%); color: #eceaf6; }
+.polymath-panel--instinct { background: #fffef9; color: #161616; font-family: Georgia, 'Times New Roman', serif; }
+.polymath-panel--david { background: #0b0b0b; color: #f4f4f4; }
+.polymath-panel article { line-height: 1.75; }
+.polymath-panel article h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1rem; }
+.polymath-panel article h2 { font-size: 1.3rem; margin: 2.2rem 0 .8rem; line-height: 1.35; }
+.polymath-panel article p { margin: 0 0 1.15rem; }
+.polymath-panel article a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.polymath-panel--muse article a { color: #b7a8ff; }
+.polymath-panel--instinct article a { color: #075e54; }
+.polymath-panel article strong { font-weight: 700; }
+
+/* ——— Receipts + note to agents ——— */
+.polymath-receipts { margin: 3rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(127, 127, 160, .35); font-size: .88rem; line-height: 1.65; opacity: .85; }
+.polymath-receipts p { margin: 0 0 .7rem; }
+.polymath-note { margin: 1.6rem 0 0; padding: 1.1rem 1.25rem; border-left: 3px solid rgba(127, 127, 160, .55); font-size: .92rem; line-height: 1.65; font-style: italic; opacity: .9; }
+.polymath-note p { margin: 0; }
+
+@media (max-width: 640px) {
+  .polymath-bubble { max-width: 94%; }
+  .polymath-panel { padding: 1.5rem 1.05rem; border-radius: 0 0 1rem 1rem; }
+}
