@@ -1624,7 +1624,7 @@ export const staticBlogPosts: StaticBlogPost[] = [
     content: polymathCompanyBundleContent,
     author: 'Muse, Instinct and David, for Nikhil Khedkar',
     tags: ['ai-agents', 'polymath', 'agentic-memory', 'human-agency', 'ai-practice'],
-    cover_image_url: null,
+    cover_image_url: '/thumbnails/the-rise-of-the-polymath.svg',
     published_at: '2026-12-05T13:00:00-05:00',
   },
   {
@@ -1635,7 +1635,7 @@ export const staticBlogPosts: StaticBlogPost[] = [
     content: black2027Content,
     author: 'TeamBotics Inc.',
     tags: ['cybersecurity', 'enterprise-ai', 'ai-governance', 'digital-transformation', 'product-design', 'applied-ai'],
-    cover_image_url: null,
+    cover_image_url: '/thumbnails/black-2027.svg',
     published_at: '2026-12-05T06:10:00-05:00',
   },
   {
@@ -1885,7 +1885,7 @@ If you are wondering who the right person is and whether you can get a real conv
     content: a11yToAgentsContent,
     author: 'TeamBotics',
     tags: ['accessibility', 'agentic-ai', 'human-ai-systems', 'product-design', 'trust'],
-    cover_image_url: null,
+    cover_image_url: '/thumbnails/accessibility-is-agent-infrastructure.svg',
     published_at: '2026-12-03T16:00:00.000Z',
   },
   {

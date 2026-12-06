@@ -1,6 +1,9 @@
 // Custom thumbnail paths for each blog post.
 // Astro serves files from /public at the root, so these resolve to /thumbnails/*.svg
 const CUSTOM_THUMBNAILS: Record<string, string> = {
+  'the-rise-of-the-polymath':          '/thumbnails/the-rise-of-the-polymath.svg',
+  'black-2027':                          '/thumbnails/black-2027.svg',
+  'accessibility-is-agent-infrastructure': '/thumbnails/accessibility-is-agent-infrastructure.svg',
   'agentic-ai-beyond-chatbots':          '/thumbnails/agentic-ai-beyond-chatbots.svg',
   'operational-data-ai-value':           '/thumbnails/operational-data-ai-value.svg',
   'multi-agent-systems-workflow':        '/thumbnails/multi-agent-systems-workflow.svg',

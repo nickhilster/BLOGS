@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="The Rise of the Polymath">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1330"/>
+      <stop offset="1" stop-color="#070b1a"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".58" stop-color="#e0e7ff"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8a8dff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#8a8dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#7fc4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="478" cy="168" r="180" fill="url(#glow)"/>
+  <g fill="none" stroke-width="1.6" opacity=".85">
+    <path d="M408 84 L478 168" stroke="#22d3ee"/>
+    <path d="M548 92 L478 168" stroke="#8a8dff"/>
+    <path d="M500 268 L478 168" stroke="#ff4db8"/>
+  </g>
+  <circle cx="408" cy="84" r="27" fill="#22d3ee" opacity=".92"/>
+  <path d="M548 60 L580 92 L548 124 L516 92 Z" fill="#8a8dff" opacity=".92"/>
+  <rect x="472" y="240" width="56" height="56" rx="15" fill="#ff4db8" opacity=".92"/>
+  <circle cx="478" cy="168" r="26" fill="url(#core)"/>
+  <circle cx="478" cy="168" r="7" fill="#ffffff"/>
+  <text x="48" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" fill="url(#titleGrad)">The Rise of the</text>
+  <text x="48" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" fill="url(#titleGrad)">Polymath</text>
+  <text x="48" y="238" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#a5b4d4">One prompt. Three agents. No shared drafts.</text>
+  <text x="48" y="318" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3" fill="#6d7ea6">TEAMBOTICS</text>
+</svg>

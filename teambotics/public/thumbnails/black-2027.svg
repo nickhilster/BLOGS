@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Black 2027">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04060d"/>
+      <stop offset="1" stop-color="#0a0d1d"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <radialGradient id="corona" cx=".5" cy=".5" r=".5">
+      <stop offset=".58" stop-color="#ff3d71" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#ff3d71" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ff3d71" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="482" cy="158" r="128" fill="url(#corona)"/>
+  <circle cx="482" cy="158" r="74" fill="#000000"/>
+  <circle cx="482" cy="158" r="74" fill="none" stroke="#ff3d71" stroke-width="2" opacity=".9"/>
+  <circle cx="482" cy="158" r="86" fill="none" stroke="#ff89d0" stroke-width="1" stroke-dasharray="3 9" opacity=".55"/>
+  <line x1="330" y1="286" x2="634" y2="286" stroke="#3b4763" stroke-width="1.5"/>
+  <line x1="330" y1="286" x2="634" y2="286" stroke="#ff3d71" stroke-width="1.5" stroke-dasharray="26 210" opacity=".8"/>
+  <text x="48" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="46" font-weight="bold" fill="url(#titleGrad)">Black 2027</text>
+  <text x="48" y="200" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#9aa7c2">Survive AI. Don&#8217;t just adopt it.</text>
+  <text x="48" y="318" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="3" fill="#5b6a8c">TEAMBOTICS</text>
+</svg>
