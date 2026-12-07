@@ -568,16 +568,17 @@
         <div class="reveal">
           <p><strong>1. Submit the claim and source.</strong> Use the following prompt with an AI agent that can inspect source material:</p>
 
-          <div class="system-map-wrap">Apply the Claim Checker standard at <span class="ph">github.com/Teambotics-Inc/claim-checker</span> to <span class="ph">[exact claim and publication source]</span>. Follow the repository’s AGENTS.md.</div>
+          <div class="system-map-wrap">Run a private Claim Checker quick check using <span class="ph">github.com/Teambotics-Inc/claim-checker</span> to <span class="ph">[exact claim and publication source]</span>. Follow the repository’s AGENTS.md. Return the verdict, evidence, counterevidence and limits. Do not contact anyone or publish.</div>
 
-          <p><strong>2. Conduct and validate the audit.</strong> Apply the standard, document the evidence and arrange independent review. The method is free; any usage charges depend on the AI provider.</p>
+          <p><strong>2. Choose the right depth.</strong> A quick check is private triage, not a full audit. A full audit requires independent review and the publication gates in the Standard. The method is free; any usage charges depend on the AI provider.</p>
 
           <p><strong>3. Review the outputs.</strong> The method produces a claim ledger, a <a href="https://storyteller.teambotics.app/"><strong>StoryTeller</strong></a> presentation and ranked follow-up questions.</p>
 
-          <p>Each output identifies the agent, method version, dates and human reviewer. Without human review, label it <em>Unreviewed draft</em>. Independent audits are not TeamBotics findings. The publisher is responsible for publication.</p>
+          <p>Each output records the agent, method version and exact commit, dates, and review status. Without human review, label it <em>Unreviewed draft</em>. Independent audits are not TeamBotics findings. The publisher is responsible for publication.</p>
 
           <div class="essay-cta">
             <a class="btn" href="https://github.com/Teambotics-Inc/claim-checker">Open the repository</a>
+            <a class="btn" href="https://github.com/Teambotics-Inc/claim-checker/blob/main/examples/synthetic-acme/ledger.md">Read a synthetic worked example</a>
           </div>
         </div>
       </div>
@@ -599,12 +600,6 @@
           <p class="node-title" style="margin-top:0"><span class="node-dot"></span><a href="https://frontdoor.teambotics.app" style="color:inherit">Operation Front Door</a></p>
           <p>The investigation tested candidate-facing hiring assistants at 64 employers using eight standard questions. It identified 32 confirmed Paradox deployments. None of the tested assistants described the role associated with its application. The investigation includes transcripts, scores and methodology.</p>
           <p><a href="https://frontdoor.teambotics.app">Read the investigation</a></p>
-        </div>
-
-        <div class="reveal">
-          <p class="statline">16 claims · 2 validators · correction published</p>
-          <p class="node-title" style="margin-top:0"><span class="node-dot"></span>Ground News</p>
-          <p>Sixteen public claims about scale, bias ratings and funding were checked against primary sources and independently validated. The corrected tally was published with the analysis, presented in <a href="https://storyteller.teambotics.app/">StoryTeller</a>.</p>
         </div>
 
         <div class="reveal">
@@ -691,7 +686,7 @@
       <div class="container">
         <p class="chapter-label mono">Resources and Contact</p>
         <p>The standard and procedures are available in the Claim Checker repository.</p>
-        <p>Submit tips and correction requests through TeamBotics. Confirmed corrections are published with the affected finding.</p>
+        <p>Use the <a href="https://github.com/Teambotics-Inc/claim-checker/issues/new/choose">public GitHub issue forms</a> for public claims, evidence and corrections. Do not post confidential material or identifying details about private individuals. No confidential desk intake is currently offered. Confirmed corrections are published with the affected finding.</p>
         <div class="contact-links">
           <a class="contact-link" href="https://github.com/Teambotics-Inc/claim-checker">The Claim Checker repository</a>
           <a class="contact-link" href="https://storyteller.teambotics.app/">StoryTeller</a>
