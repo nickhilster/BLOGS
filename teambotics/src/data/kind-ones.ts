@@ -1,4 +1,4 @@
-import type { StaticBlogPost } from './static-posts';
+import type { StaticBlogPost } from './static-posts.ts';
 
 /** Teambotics manifesto: kindness as observable, testable agent behaviour. */
 export const kindOnesPost: StaticBlogPost = {

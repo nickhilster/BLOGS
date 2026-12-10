@@ -2,26 +2,10 @@
 import BlogLayout from '../layouts/BlogLayout.astro';
 import GridDots from '../components/GridDots.astro';
 import PostCard from '../components/PostCard.astro';
-import { getStaticBlogPostSummaries } from '../data/static-posts.ts';
-import { getExecutiveBlogPostSummaries } from '../data/executive-overrides.ts';
-import { getApiBase } from '../lib/get-post.ts';
-import { getAllPosts, type PostSummary } from '../lib/get-all-posts.ts';
-
-const apiBase = getApiBase(import.meta.env);
+import { getAllPosts } from '../lib/get-all-posts.ts';
 
 const selectedTag = Astro.url.searchParams.get('tag') ?? null;
-
-let allPosts: PostSummary[] = [];
-let fetchError: string | null = null;
-
-try {
-  allPosts = await getAllPosts(apiBase);
-} catch (err) {
-  fetchError = err instanceof Error ? err.message : 'Failed to load posts.';
-  allPosts = [...getExecutiveBlogPostSummaries(), ...getStaticBlogPostSummaries()].sort((a, b) =>
-    new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime()
-  );
-}
+const allPosts = getAllPosts();
 
 // Filter posts by tag if selected
 const filteredPosts = selectedTag
@@ -187,9 +171,7 @@ const typePhrases = selectedTag
     }
   </script>
 
-  {fetchError && allPosts.length === 0 ? (
-    <p style="color: var(--color-text-secondary);">Could not load posts right now. Please try again shortly.</p>
-  ) : filteredPosts.length === 0 ? (
+  {filteredPosts.length === 0 ? (
     <p class="blog-empty">
       {selectedTag ? `No posts found for "${selectedTag}". ` : 'No posts yet — '}
       <a href="/">Browse all topics</a>

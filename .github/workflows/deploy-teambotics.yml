@@ -2,11 +2,26 @@ name: Deploy TeamBotics Blog
 
 on:
   workflow_dispatch:
+    inputs:
+      verify_only:
+        type: boolean
+        default: false
+        description: Verify current production content without deploying
+      initial_cutover:
+        type: boolean
+        default: false
+        description: Nik only — explicitly activate the first coordinated values release
+      approved_authority_digest:
+        type: string
+        description: Nik only — exact changed authority digest, after explicit approval
   push:
     branches: [main]
     paths:
       - 'teambotics/**'
       - '.github/workflows/deploy-teambotics.yml'
+
+permissions:
+  contents: read
 
 concurrency:
   group: teambotics-blog-production
@@ -14,6 +29,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: team_OWwjnhbor7MbYnw2kUlbr28r
@@ -27,12 +43,41 @@ jobs:
           cache-dependency-path: teambotics/package-lock.json
       - run: npm ci
         working-directory: teambotics
-      - run: npx --yes vercel pull --yes --environment=production --local-config ./teambotics/vercel.json --token "$VERCEL_TOKEN"
+      - name: Validate publication and authority before deploying
+        if: inputs.verify_only != true
+        working-directory: teambotics
+        env:
+          VALUES_ACTOR: ${{ github.actor == github.triggering_actor && github.actor || '' }}
+          VALUES_INITIAL_CUTOVER: ${{ github.event_name == 'workflow_dispatch' && inputs.initial_cutover || false }}
+          VALUES_APPROVED_DIGEST: ${{ github.event_name == 'workflow_dispatch' && inputs.approved_authority_digest || '' }}
+          BASE: ${{ github.event.before }}
+        run: |
+          export BASE_REVIEWS=""
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+            if git cat-file -e "$BASE:teambotics/src/data/values/reviews.json" 2>/dev/null; then
+              export BASE_REVIEWS="$RUNNER_TEMP/tbw-base-reviews.json"
+              git show "$BASE:teambotics/src/data/values/reviews.json" > "$BASE_REVIEWS"
+            fi
+          fi
+          node scripts/values.mjs check "$BASE_REVIEWS"
+          node scripts/values.mjs release-authority
+      - if: inputs.verify_only != true
+        run: npx --yes vercel pull --yes --environment=production --local-config ./teambotics/vercel.json --token "$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      - run: npx --yes vercel build --prod --local-config ./teambotics/vercel.json --token "$VERCEL_TOKEN"
+      - if: inputs.verify_only != true
+        run: npx --yes vercel build --prod --local-config ./teambotics/vercel.json --token "$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      - run: npx --yes vercel deploy --prebuilt --prod --local-config ./teambotics/vercel.json --token "$VERCEL_TOKEN"
+      - if: inputs.verify_only != true
+        run: npx --yes vercel deploy --prebuilt --prod --local-config ./teambotics/vercel.json --token "$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Verify deployed article and values content
+        working-directory: teambotics
+        run: |
+          if ! node scripts/verify-values.mjs; then
+            echo "::error::Values release failed readback. Check the rollout runbook; rerun in verify-only mode after repair, or roll back the matching deployment."
+            exit 1
+          fi

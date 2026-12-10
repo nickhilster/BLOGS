@@ -1,29 +1,7 @@
 import type { APIRoute } from 'astro';
-import { prettifySlug } from '../lib/slug';
+import { getReviewedValues } from '../lib/values.ts';
 
-const apiBase =
-  import.meta.env.SITE_API_BASE ??
-  (import.meta.env.DEV ? 'http://localhost:3000' : 'https://www.teambotics.app');
-
-type ValueItem = {
-  slug: string;
-  title: string;
-  principle: string;
-  description: string;
-  agentGuidance: string;
-  evidencePostSlugs: string[];
-};
-
-type ValuesDoc = {
-  generatedAt: string;
-  sourcePostCount: number;
-  sourcePostSlugs: string[];
-  intro: string;
-  agentPlaybook: string[];
-  items: ValueItem[];
-};
-
-type PostSummary = { slug: string; title: string };
+type ValuesDoc = ReturnType<typeof getReviewedValues>;
 
 function renderMarkdown(doc: ValuesDoc, postTitleBySlug: Map<string, string>) {
   const lines: string[] = [];
@@ -31,10 +9,11 @@ function renderMarkdown(doc: ValuesDoc, postTitleBySlug: Map<string, string>) {
   lines.push('# Teambotics Values');
   lines.push('');
   lines.push(
-    '> Machine-readable mirror of https://blog.teambotics.app/values. Reviewed and updated whenever a new post is published — do not cache it long-term.',
+    '> Machine-readable mirror of https://blog.teambotics.app/values. Every published article has a recorded review. A review does not necessarily change a principle.',
   );
   lines.push('');
-  lines.push(`Last synced: ${doc.generatedAt}`);
+  lines.push(`Reviewed through: ${doc.generatedAt}`);
+  lines.push(`Revision: ${doc.revision}`);
   lines.push(`Grounded in: ${doc.sourcePostCount} published posts`);
   lines.push(`Canonical page: https://blog.teambotics.app/values`);
   lines.push(`Structured data: https://www.teambotics.app/api/values`);
@@ -66,11 +45,12 @@ function renderMarkdown(doc: ValuesDoc, postTitleBySlug: Map<string, string>) {
     if (item.evidencePostSlugs.length > 0) {
       const links = item.evidencePostSlugs
         .map((slug) => {
-          const title = postTitleBySlug.get(slug) ?? prettifySlug(slug);
+          const title = postTitleBySlug.get(slug);
           return `[${title}](https://blog.teambotics.app/${slug})`;
         })
         .join(', ');
-      lines.push(`Grounded in: ${links}`);
+      lines.push(`Revision: ${doc.revision}`);
+  lines.push(`Grounded in: ${links}`);
       lines.push('');
     }
   }
@@ -78,33 +58,10 @@ function renderMarkdown(doc: ValuesDoc, postTitleBySlug: Map<string, string>) {
   return lines.join('\n');
 }
 
-export const GET: APIRoute = async () => {
-  try {
-    const [valuesRes, postsRes] = await Promise.all([
-      fetch(`${apiBase}/api/values`),
-      fetch(`${apiBase}/api/blog/posts`),
-    ]);
-
-    if (!valuesRes.ok) {
-      throw new Error(`API responded ${valuesRes.status}`);
-    }
-
-    const doc = (await valuesRes.json()) as ValuesDoc;
-    let postTitleBySlug = new Map<string, string>();
-    if (postsRes.ok) {
-      const postsData = (await postsRes.json()) as { posts: PostSummary[] };
-      postTitleBySlug = new Map((postsData.posts ?? []).map((post) => [post.slug, post.title]));
-    }
-
-    return new Response(renderMarkdown(doc, postTitleBySlug), {
-      status: 200,
-      headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
-    });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Failed to load values.';
-    return new Response(`# Teambotics Values\n\nCould not load values right now: ${message}\n`, {
-      status: 502,
-      headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
-    });
-  }
+export const GET: APIRoute = () => {
+  const doc = getReviewedValues();
+  const titles = new Map(doc.sourcePosts.map(post => [post.slug, post.title]));
+  return new Response(renderMarkdown(doc, titles), {
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
 };

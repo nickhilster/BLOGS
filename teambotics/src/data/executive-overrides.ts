@@ -1,4 +1,4 @@
-import type { StaticBlogPost } from './static-posts';
+import type { StaticBlogPost } from './static-posts.ts';
 
 const operationalDataAiValueContent = String.raw`Operational leaders do not need to wait for a perfect data transformation programme before creating value from AI. In many organizations, the highest-value AI asset already exists: years of maintenance notes, quality records, shift handovers, incident reports, SOPs, sensor exports, service tickets, and operating history.
 

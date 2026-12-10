@@ -31,4 +31,18 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.blog }}/package-lock.json
       - run: npm ci
+      - name: Values publication gate
+        if: matrix.blog == 'teambotics'
+        working-directory: .
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+            if git cat-file -e "$BASE:teambotics/src/data/values/reviews.json" 2>/dev/null; then
+              git show "$BASE:teambotics/src/data/values/reviews.json" > "$RUNNER_TEMP/tbw-base-reviews.json"
+            fi
+          fi
+          node --test teambotics/scripts/values.test.mjs
+          node teambotics/scripts/values.mjs check "$([ -f "$RUNNER_TEMP/tbw-base-reviews.json" ] && echo "$RUNNER_TEMP/tbw-base-reviews.json" || true)"
       - run: npm run build

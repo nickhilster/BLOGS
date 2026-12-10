@@ -1,11 +1,11 @@
-import { black2027Content } from './black-2027';
-import { curiosityIsTheEngineContent } from './curiosity-is-the-engine';
-import { kindOnesPost } from './kind-ones';
-import { herdingCatsContent } from './herding-cats';
-import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface';
-import { certificationsHalfLifeContent } from './certifications-half-life';
-import { a11yToAgentsContent } from './a11y-to-agents';
-import { polymathCompanyBundleContent } from './rise-of-the-polymath';
+import { black2027Content } from './black-2027.ts';
+import { curiosityIsTheEngineContent } from './curiosity-is-the-engine.ts';
+import { kindOnesPost } from './kind-ones.ts';
+import { herdingCatsContent } from './herding-cats.ts';
+import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface.ts';
+import { certificationsHalfLifeContent } from './certifications-half-life.ts';
+import { a11yToAgentsContent } from './a11y-to-agents.ts';
+import { polymathCompanyBundleContent } from './rise-of-the-polymath.ts';
 
 const agentAgnosticSetupContent = String.raw`# Give Every Agent the Same Map
 
