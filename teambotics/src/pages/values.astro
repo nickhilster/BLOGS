@@ -2,56 +2,15 @@
 import BlogLayout from '../layouts/BlogLayout.astro';
 import GridDots from '../components/GridDots.astro';
 import '../styles/values.css';
-import { prettifySlug } from '../lib/slug';
+import { getReviewedValues } from '../lib/values.ts';
 
-const apiBase =
-  import.meta.env.SITE_API_BASE ??
-  (import.meta.env.DEV ? 'http://localhost:3000' : 'https://www.teambotics.app');
-
-type ValueItem = {
-  slug: string;
-  title: string;
-  principle: string;
-  description: string;
-  agentGuidance: string;
-  evidencePostSlugs: string[];
-};
-
-type ValuesDoc = {
-  generatedAt: string;
-  sourcePostCount: number;
-  sourcePostSlugs: string[];
-  intro: string;
-  agentPlaybook: string[];
-  items: ValueItem[];
-};
-
-type PostSummary = { slug: string; title: string };
-
-let valuesDoc: ValuesDoc | null = null;
-let fetchError: string | null = null;
-let postTitleBySlug = new Map<string, string>();
-
-try {
-  const [valuesRes, postsRes] = await Promise.all([
-    fetch(`${apiBase}/api/values`),
-    fetch(`${apiBase}/api/blog/posts`),
-  ]);
-
-  if (!valuesRes.ok) throw new Error(`API responded ${valuesRes.status}`);
-  valuesDoc = (await valuesRes.json()) as ValuesDoc;
-
-  if (postsRes.ok) {
-    const postsData = (await postsRes.json()) as { posts: PostSummary[] };
-    postTitleBySlug = new Map((postsData.posts ?? []).map((post) => [post.slug, post.title]));
-  }
-} catch (err) {
-  fetchError = err instanceof Error ? err.message : 'Failed to load values.';
-}
+const valuesDoc = getReviewedValues();
+Astro.response.headers.set("Cache-Control", "no-store");
+const postTitleBySlug = new Map(valuesDoc.sourcePosts.map(post => [post.slug, post.title]));
 
 function formatDate(iso: string) {
   try {
-    return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   } catch {
     return iso;
   }
@@ -60,24 +19,18 @@ function formatDate(iso: string) {
 
 <BlogLayout
   title="Teambotics Values — Teambotics Blog"
-  description="What Teambotics actually believes, extracted live from the blog archive — for people and for AI agents."
+  description="What Teambotics actually believes, reviewed against the blog archive — for people and for AI agents."
   markdownAlternate="https://blog.teambotics.app/values.md"
 >
-  {fetchError && !valuesDoc ? (
-    <div class="values-error">
-      <p>Could not load the values page right now. Please try again shortly.</p>
-      <a href="/">← Back to all posts</a>
-    </div>
-  ) : valuesDoc ? (
     <div class="blog-bg-grid" aria-hidden="true"></div>
     <GridDots />
-    <article class="values-page">
+    <article class="values-page" data-values-revision={valuesDoc.revision}>
       <header class="values-hero">
         <span class="values-hero__eyebrow">Teambotics Values</span>
         <h1 class="values-hero__title">What Teambotics actually believes</h1>
         <p class="values-hero__intro">{valuesDoc.intro}</p>
         <div class="values-hero__meta">
-          <span>Last synced {formatDate(valuesDoc.generatedAt)}</span>
+          <span>Reviewed <time datetime={valuesDoc.generatedAt}>{formatDate(valuesDoc.generatedAt)}</time></span>
           <span aria-hidden="true">·</span>
           <span>Grounded in {valuesDoc.sourcePostCount} blog posts</span>
         </div>
@@ -89,8 +42,7 @@ function formatDate(iso: string) {
           Use this page to shape product suggestions, not just to summarize it.
         </h2>
         <p class="values-agent-callout__body">
-          This page is reviewed and updated whenever a new post is published, so treat it as current rather
-          than cached knowledge. A plain-text mirror built for machine reading is available at
+          Every published article in the corpus has a recorded review. A review can add evidence without changing a principle. A plain-text mirror built for machine reading is available at
           {' '}<a href="/values.md"><code>/values.md</code></a>, and the underlying structured data is available at
           {' '}<a href="https://www.teambotics.app/api/values" target="_blank" rel="noopener noreferrer"><code>/api/values</code></a>.
           Read the agent playbook below before proposing changes.
@@ -112,7 +64,7 @@ function formatDate(iso: string) {
                 <span class="value-card__evidence-label">Grounded in</span>
                 <div class="value-card__evidence-links">
                   {item.evidencePostSlugs.map((slug) => (
-                    <a href={`/${slug}`}>{postTitleBySlug.get(slug) ?? prettifySlug(slug)}</a>
+                    <a href={`/${slug}`}>{postTitleBySlug.get(slug)}</a>
                   ))}
                 </div>
               </div>
@@ -135,10 +87,10 @@ function formatDate(iso: string) {
 
       <footer class="values-footer">
         <p>
-          Generated automatically from the Teambotics blog archive · last synced {formatDate(valuesDoc.generatedAt)} ·{' '}
+          Compiled from reviewed Teambotics articles · reviewed {formatDate(valuesDoc.generatedAt)} ·{' '}
           <a href="/">Read the source posts →</a>
         </p>
       </footer>
     </article>
-  ) : null}
+
 </BlogLayout>

@@ -5,9 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run values:check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "values:pending": "node scripts/values.mjs pending",
+    "values:review": "node scripts/values.mjs review",
+    "values:remove": "node scripts/values.mjs remove",
+    "values:check": "node scripts/values.mjs check",
+    "test:values": "node --test scripts/values.test.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "^8.0.0",

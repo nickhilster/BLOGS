@@ -21,3 +21,7 @@ npm run build --prefix teambotics
 ## GitHub Actions
 
 `blog-ci.yml` builds both blogs on pull requests and pushes. The deploy workflows expect the Vercel project/org secrets documented in `.github/workflows/README.md`.
+
+## Publishing to TeamBotics
+
+Company blog articles and their digest-bound values reviews ship together. See [the TeamBotics publishing and recovery guide](teambotics/PUBLISHING.md). This contract does not change the other blogs in this repository.

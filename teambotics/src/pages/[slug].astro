@@ -3,7 +3,7 @@ import { marked } from '../lib/marked-config.ts';
 import { processCallouts } from '../lib/callouts.ts';
 import BlogLayout from '../layouts/BlogLayout.astro';
 import { getGeometricThumbnailUrl } from '../lib/thumbnail.ts';
-import { getApiBase, resolvePostBySlug, type Post } from '../lib/get-post.ts';
+import { resolvePostBySlug } from '../lib/get-post.ts';
 import AgentEvolution from '../components/AgentEvolution.astro';
 import DataValuePyramid from '../components/DataValuePyramid.astro';
 import MultiAgentFlow from '../components/MultiAgentFlow.astro';
@@ -18,32 +18,13 @@ import PolymathExperience from '../components/PolymathExperience.astro';
 import '../styles/polymath.css';
 
 const { slug } = Astro.params as { slug: string };
-const apiBase = getApiBase(import.meta.env);
-
-const { post, notFound, fetchError } = slug
-  ? await resolvePostBySlug(slug, apiBase)
-  : { post: null as Post | null, notFound: true, fetchError: null };
-
-if (notFound) {
-  return Astro.redirect('/404', 404);
-}
-
-if (!post && !fetchError) {
-  return Astro.redirect('/404', 404);
-}
+const post = slug ? resolvePostBySlug(slug) : null;
+if (!post) return Astro.redirect('/404', 404);
 
 const rawHtml = post ? await marked.parse(post.content) : '';
 const renderedContent = processCallouts(rawHtml);
 ---
 
-{fetchError ? (
-  <BlogLayout title="Error — Teambotics Blog">
-    <div class="blog-post">
-      <p style="color: var(--color-text-secondary);">Could not load this post. Please try again shortly.</p>
-      <a href="/" class="blog-post__back">← Back to all posts</a>
-    </div>
-  </BlogLayout>
-) : post ? (
   <BlogLayout
     title={`${post.title} — Teambotics Blog`}
     description={post.excerpt}
@@ -121,4 +102,3 @@ const renderedContent = processCallouts(rawHtml);
       )}
     </article>
   </BlogLayout>
-) : null}

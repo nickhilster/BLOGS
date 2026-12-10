@@ -1,10 +1,8 @@
 import type { APIRoute } from 'astro';
-import { getApiBase } from '../lib/get-post.ts';
 import { getAllPosts } from '../lib/get-all-posts.ts';
 
-export const GET: APIRoute = async () => {
-  const apiBase = getApiBase(import.meta.env);
-  const posts = await getAllPosts(apiBase);
+export const GET: APIRoute = () => {
+  const posts = getAllPosts();
 
   const lines = [
     '# Teambotics Blog',

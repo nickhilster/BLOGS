@@ -1,0 +1,379 @@
+{
+  "absorb-complexity-preserve-agency": {
+    "sha256": "f0289911e6944156f2f12097070b312d6ad2839ac4d58000f43765b278d4d88f",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Distinguishes accidental friction from meaningful approval friction and uses an actionable report to show how workflows can hide implementation complexity without hiding authority, applying the existing design principles..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "accessibility-is-agent-infrastructure": {
+    "sha256": "af11b4efc97fb29ff5edb24fa7e4980803c452b13cf84f4bee9ba4b3fd714897",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Explains that semantic controls, states and focus can serve disabled people and agents while leaving action permissions separate, making existing access and trust principles concrete..",
+    "evidenceFor": [
+      "protect-dignity-in-every-interaction",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "agentic-ai-beyond-chatbots": {
+    "sha256": "feb8c24b22e5142f97123a3be0c6d35270fe269c52f1e052efaf1a631823a0e9",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Explains how planning, tool selection, execution and feedback extend the agent beyond a chat interface, an implementation example of the existing systems principle..",
+    "evidenceFor": [
+      "build-real-systems-not-chat-theatre"
+    ]
+  },
+  "ai-adoption-personalized-learning": {
+    "sha256": "93c50fd0ff8045b62eed094827f191e0d57bd4922a59d83c21f9989207da6b60",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Recommends role-specific AI practice embedded in actual work instead of generic tool training, directly applying the existing literacy principle..",
+    "evidenceFor": [
+      "ai-literacy-is-everyones-job"
+    ]
+  },
+  "ai-augmentation-frontline-operations": {
+    "sha256": "dc98488217344c76cda97fda7359452fab5d0f33d6722ed688c08effac5de4c4",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses frontline knowledge access and escalation support to show why AI should make workers more capable rather than simply remove them, directly supporting the existing augmentation principle..",
+    "evidenceFor": [
+      "augmentation-over-automation"
+    ]
+  },
+  "ai-needs-practitioners-not-just-operators": {
+    "sha256": "a239b79ad5e5863749478c2252daa219d313879daf4400e018186cae8d0224ae",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Distinguishes people who follow instructions from practitioners who can question and improve a workflow without shedding accountability, reinforcing existing literacy and augmentation..",
+    "evidenceFor": [
+      "ai-literacy-is-everyones-job",
+      "augmentation-over-automation"
+    ]
+  },
+  "ai-should-not-replace-care": {
+    "sha256": "e8cac4885e600b5932c4482eec27ed0e8d31fe63906d361a01ab105472dd4baa",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Grounds care-based design in empathy before judgment and preserving human help throughout the service journey, a direct application of existing dignity and augmentation principles..",
+    "evidenceFor": [
+      "protect-dignity-in-every-interaction",
+      "augmentation-over-automation"
+    ]
+  },
+  "ai-value-existing-data": {
+    "sha256": "f2a4e5bfb2bd9aaf3b612f92589540fb8da3222493839a4c6cf5023a2298208a",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses retrieval, pattern mining and prediction to explain what existing operational archives can contribute and which data quality matters, without changing the data principle..",
+    "evidenceFor": [
+      "ground-every-claim-in-real-data"
+    ]
+  },
+  "applied-ai-regulated-environments": {
+    "sha256": "738d718af86ef1bcba23d9c813f2dea4a41e7f0f4690fabc5048e417884b71a5",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Translates regulated deployment into concrete architecture and readiness checks around auditability and controlled use, refining the application rather than the scope of trust..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "black-2027": {
+    "sha256": "28e7d6d476405a3e5d143f475b7fa7c40df3e8cf7aac5b1efedbd5715ddb0060",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses a cybersecurity risk scenario to argue for stronger trust boundaries and safeguards that survive identity replication while presenting new classifications and regulatory thresholds as proposals, not adopted principles..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it",
+      "safety-must-outlast-technological-limitations"
+    ]
+  },
+  "certifications-now-have-a-half-life": {
+    "sha256": "50c103c2bd3b558d43684ff45a2d5ca7a2072f8a6c964a9e79cfc75a2d74f880",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Audits a prior credential roadmap against live catalogues and recommends verifiable work plus just-in-time certification, applying existing practice-based literacy to hiring without setting a new policy..",
+    "evidenceFor": [
+      "ai-literacy-is-everyones-job"
+    ]
+  },
+  "chatbots-should-ask-better-questions": {
+    "sha256": "57374d415443a8f97c8c3003bf9bead7855ada74198126e788d85ef7c0df576c",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Turns consent-aware follow-up questions and recurring customer friction into product feedback, an example of the existing workflow and trust principles..",
+    "evidenceFor": [
+      "treat-the-workflow-as-the-product",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "context-recovery-agentic-work": {
+    "sha256": "40f533c0986d42f7046a4261feb8b92ec2c33df836e024d6ab3e707133a161dc",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Specifies source-linked re-entry briefs carrying decisions, rejected alternatives and unresolved work, strengthening how existing stewardship and provenance are applied..",
+    "evidenceFor": [
+      "honor-what-you-inherit",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "corporate-ai-adoption-operating-model": {
+    "sha256": "15dc9c53cd74d34c43520626f0ee270e2004b607d05cc39c7a98558be3b595b3",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Calls for an executive operating model that ties workflow redesign, outcome-based measurement and governance together, applying existing workflow and trust principles at organizational scale..",
+    "evidenceFor": [
+      "treat-the-workflow-as-the-product",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "curiosity-is-the-engine": {
+    "sha256": "15c6d2f6ecb16d9d03ee0626de1bedc5f8d3deec49acf40fd3261778c71a44fb",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses a small conversation test to argue that personalized explanations free teachers to cultivate curiosity and judgment, an educational example of augmentation rather than replacement..",
+    "evidenceFor": [
+      "augmentation-over-automation"
+    ]
+  },
+  "designing-a-multi-agent-workflow": {
+    "sha256": "6782c2bbbbdec1e130d0fc6c12d082596c3a70c0aea6c555cd5e7106905e3cb7",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses the RyFine handoff and relayed LTB Buddy account to distinguish evidence quality while illustrating specialized agents, inspectable work and human authority under existing principles..",
+    "evidenceFor": [
+      "build-real-systems-not-chat-theatre",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "designing-for-gratitude-in-human-ai-interaction": {
+    "sha256": "4c317c5354b23a996cbda31cc989448d2b8f0b332f8bdc2506ce46bc643e9613",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Treats courtesy as meaningful to the person rather than as evidence of machine feeling or consent, an interaction-level application of existing dignity and authorization..",
+    "evidenceFor": [
+      "protect-dignity-in-every-interaction",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "designing-human-ai-teams": {
+    "sha256": "2bb96aced3900f9c6b9f0beb31264df8cd2dc166a6acec63527e633cb253e13f",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses a collaboration gradient to allocate work by human judgment and machine capability as trust is earned, elaborating the existing principles rather than replacing them..",
+    "evidenceFor": [
+      "augmentation-over-automation",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "from-keyword-to-key-sentence": {
+    "sha256": "7a7fdd363dc69afe8d097769a5b50b094771ec06e536bda9330f552ba4a86ab5",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Reframes AI literacy as designing questions, investigations and delegation while judging the results, extending examples rather than changing the existing literacy principle..",
+    "evidenceFor": [
+      "ai-literacy-is-everyones-job"
+    ]
+  },
+  "git-branches-and-the-things-we-leave-behind": {
+    "sha256": "993be7e947f650c58d1ce841136b7136d4feb71b816c062673f6fc36b2e9ef0a",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses Git's origins and branching history to examine obligations to software predecessors and successors, directly reinforcing the existing stewardship principle..",
+    "evidenceFor": [
+      "honor-what-you-inherit"
+    ]
+  },
+  "give-every-agent-the-same-map": {
+    "sha256": "056507aa34fbd1e705a08c9bdfe01620f4ab7dfebca5922923c2533e962d126c",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Recommends keeping canonical working knowledge outside individual assistants and testing onboarding portability with a second agent, putting existing stewardship and trust into practice..",
+    "evidenceFor": [
+      "honor-what-you-inherit",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "graduated-agency-ai-safety": {
+    "sha256": "65529b1c3b0e236528328bb3ac581c97962eccdd1f30fba8f861dc8c5dfe9d1e",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses a kitchen analogy to match safeguards to capability, control and consequence, illustrating existing safety and trust without adopting a new authority rule..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it",
+      "safety-must-outlast-technological-limitations"
+    ]
+  },
+  "help-is-a-function-not-a-destination": {
+    "sha256": "be827d4270922083c2e5d660f3a32029570c6eb23101248755a6d370c68db0ea",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Separates explanation, guidance and authorized action as different kinds of help with distinct handoff risks, applying existing workflow and trust boundaries to agent interfaces..",
+    "evidenceFor": [
+      "treat-the-workflow-as-the-product",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "herding-cats-better-teams": {
+    "sha256": "39b0d4ed84e1569663586d1816cbf8eec62b0c33218faecf717af8a55c9e6780",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Proposes smaller human-agent teams organized around demonstrated capability and actual work rather than credentials or coordination overhead, illustrating current augmentation and workflow design..",
+    "evidenceFor": [
+      "augmentation-over-automation",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "let-them-build-the-smart-ones": {
+    "sha256": "1a432830bb47e97a28f47464fdad3ac920f1d5d20f1e871d4bd1093c88cd565a",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Defines considerate agents through bounded memory, permission and accountable helpfulness rather than a friendly persona, illustrating the existing dignity and trust principles..",
+    "evidenceFor": [
+      "protect-dignity-in-every-interaction",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "llms-structured-automation-workflows": {
+    "sha256": "f0873f68090b53a0dd597cdba56d95a530a766d9a847b13f2562466fb3c9af8f",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses quality non-conformance handling to show what structured outputs, tool calls and orchestration add beyond chat, demonstrating the existing systems and workflow principles..",
+    "evidenceFor": [
+      "build-real-systems-not-chat-theatre",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "multi-agent-systems-workflow": {
+    "sha256": "2bcdf27925dd23a89609c49f78d5e50dd1b7d682a65f42feb428115574115814",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses a regulatory submission pre-check to illustrate specialized agents and defined handoffs, a concrete pattern under the existing systems and workflow principles..",
+    "evidenceFor": [
+      "build-real-systems-not-chat-theatre",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "not-yet": {
+    "sha256": "473bf2f80a87c37f243c42c3553769b3a3a248843ffe33c7c76f90881a10e490",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Contrasts real-time graphics progress with the risk of lifelike synthetic impersonation to show why safeguards cannot depend on current generation flaws, directly supporting the existing safety principle..",
+    "evidenceFor": [
+      "safety-must-outlast-technological-limitations"
+    ]
+  },
+  "operational-data-ai-value": {
+    "sha256": "4ce730a72a801340709560af84c194410320bdc44469a6d89cde3ed943ccd9ba",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Frames maintenance notes and operating records as an asset only when retrieval is governed and benefits measured in operating outcomes, applying existing data and workflow principles..",
+    "evidenceFor": [
+      "ground-every-claim-in-real-data",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "prompt-engineering-operational-skill": {
+    "sha256": "03d027cfef709d0e1cf214f7f51eddb86ce8797d3848c21c75e7aef9a9196b7b",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Compares prompt literacy to spreadsheet literacy and situates it in ordinary operational work, reinforcing the existing expectation that the skill belongs to the whole team..",
+    "evidenceFor": [
+      "ai-literacy-is-everyones-job"
+    ]
+  },
+  "software-should-give-your-team-more-time-with-people": {
+    "sha256": "32c2a3e533fb386e8e0d2ee07db1bfac650557ac538a9a1b13d1bb7071225437",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Argues that local-first, independently useful tools should absorb mundane digital tasks and return time for judgment and service, applying existing principles without making that architecture mandatory..",
+    "evidenceFor": [
+      "augmentation-over-automation",
+      "protect-dignity-in-every-interaction",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "sops-to-ai-agents": {
+    "sha256": "9cc91633dabd618b2fef37102f39414ef36ec407ce4badf05ac6799498c48bd3",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Shows how maintenance triage can translate documented inputs, decision rules and verification into agent instructions while leaving judgment with people, illustrating the existing workflow and systems principles..",
+    "evidenceFor": [
+      "treat-the-workflow-as-the-product",
+      "build-real-systems-not-chat-theatre"
+    ]
+  },
+  "static-documentation-living-knowledge-systems": {
+    "sha256": "21a69c2595e3bdbd0dfb68000dce0114e7c46a42ffbc4cf00b5432c1c139368b",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Treats freshness, source grounding and ownership as working properties of documentation used by AI, applying stewardship and trust to day-to-day knowledge maintenance..",
+    "evidenceFor": [
+      "honor-what-you-inherit",
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "the-rise-of-the-polymath": {
+    "sha256": "583e0146ef52424e773422820fa131da12956ccc34d1038a52c552581baf5f38",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Publishes three independent versions that converge on the rising value of cross-domain judgment as agents reduce execution scarcity while keeping specialist depth visible, reinforcing existing augmentation and literacy..",
+    "evidenceFor": [
+      "augmentation-over-automation",
+      "ai-literacy-is-everyones-job"
+    ]
+  },
+  "training-exclusion-is-not-data-protection": {
+    "sha256": "9ffc2b52353f6ae720a99560fff118ba299e55f6011e72955fe43fe612f33a30",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Distinguishes model training from processing, logging, product feedback and other data exposure, grounding the existing trust principle in specific governance decisions rather than vendor assurances..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "trust-architecture-enterprise-ai-adoption": {
+    "sha256": "724758d6f02e2d712cb58c9799681286f1b07fe996765fd3a3dbbdf10195d58e",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Defines trust through permissions, source traceability, review, override and accountability rather than disclaimers, directly substantiating the existing trust principle..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it"
+    ]
+  },
+  "when-the-agent-becomes-the-interface": {
+    "sha256": "6b261ce56d0919553ae4f25c1c3655d660dbab9f262e44cc033fcf701a5b2a0f",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Uses KinOS to ask where context, permission and verification belong when an assistant operates across applications, an architectural application of existing trust and workflow principles..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it",
+      "treat-the-workflow-as-the-product"
+    ]
+  },
+  "when-two-ai-systems-try-to-define-a-handoff": {
+    "sha256": "41949860726a36eec8e02b716a791df848fc4e8c353ed9f32761c9b4dccbb0fb",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Separates the Symphony–Boardy sprint's clarified consent and evidence boundaries from an integration that did not happen, applying existing trust and orchestration principles without claiming a successful deployment..",
+    "evidenceFor": [
+      "design-trust-dont-assume-it",
+      "build-real-systems-not-chat-theatre"
+    ]
+  },
+  "workflows-are-becoming-products": {
+    "sha256": "b569a8925cb1b5eb2d5841f28cde070adc9becf2a157d3b60326bc4900405ef4",
+    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "outcome": "principles-unchanged",
+    "note": "Treats the workflow itself as the unit of change with its own users, states, feedback and failure modes, directly substantiating the existing workflow principle..",
+    "evidenceFor": [
+      "treat-the-workflow-as-the-product"
+    ]
+  }
+}
