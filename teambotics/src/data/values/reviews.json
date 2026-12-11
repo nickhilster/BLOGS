@@ -113,6 +113,17 @@
       "design-trust-dont-assume-it"
     ]
   },
+  "claude-cannot-save-you": {
+    "sha256": "db65f5955da2aec659d44875747128cc1243ffd73ceae87354518c3a56180529",
+    "outcome": "principles-unchanged",
+    "note": "Argues for provider-replaceable workflows, independently measured outcomes, organizational ownership of context and permissions, and AI literacy rather than vendor-specific operational specialization. Reinforces existing workflow, trust and literacy principles without changing their authority.",
+    "evidenceFor": [
+      "ai-literacy-is-everyones-job",
+      "design-trust-dont-assume-it",
+      "treat-the-workflow-as-the-product"
+    ],
+    "reviewedAt": "2026-12-11T13:27:00.000Z"
+  },
   "context-recovery-agentic-work": {
     "sha256": "40f533c0986d42f7046a4261feb8b92ec2c33df836e024d6ab3e707133a161dc",
     "reviewedAt": "2026-12-10T21:41:54.543Z",
