@@ -241,6 +241,16 @@
       "treat-the-workflow-as-the-product"
     ]
   },
+  "kinos-one-door": {
+    "sha256": "3f8a804d6e938ee208b4b1b8ef8457a445363e3efd7cfabdebd12054a966ef38",
+    "outcome": "principles-unchanged",
+    "note": "Documents KinOS with demonstrated and proposed state separated, showing how one bounded, human-approved action verified against host state applies existing trust and augmentation principles without changing organizational authority.",
+    "evidenceFor": [
+      "augmentation-over-automation",
+      "design-trust-dont-assume-it"
+    ],
+    "reviewedAt": "2026-12-14T18:21:39.459Z"
+  },
   "let-them-build-the-smart-ones": {
     "sha256": "1a432830bb47e97a28f47464fdad3ac920f1d5d20f1e871d4bd1093c88cd565a",
     "reviewedAt": "2026-12-10T21:41:54.543Z",

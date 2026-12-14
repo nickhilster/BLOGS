@@ -6,6 +6,7 @@ import { agentBecomesTheInterfaceContent } from './agent-becomes-the-interface.t
 import { certificationsHalfLifeContent } from './certifications-half-life.ts';
 import { a11yToAgentsContent } from './a11y-to-agents.ts';
 import { polymathCompanyBundleContent } from './rise-of-the-polymath.ts';
+import { kinosOneDoorContent } from './kinos-one-door.ts';
 
 const agentAgnosticSetupContent = String.raw`# Give Every Agent the Same Map
 
@@ -1616,6 +1617,17 @@ That is why the future of AI literacy is not primarily about prompts.
 It is about learning to operate systems that can read far more than we can, without surrendering the judgment required to decide what any of it means.`;
 
 export const staticBlogPosts: StaticBlogPost[] = [
+  {
+    id: 'static-kinos-one-door',
+    slug: 'kinos-one-door',
+    title: 'One Door: What KinOS Is For',
+    excerpt: 'KinOS is a human-first agentic operating experience in design at TeamBotics: one chat input, locally governed memory, permission boundaries, and receipts anchored outside the agent. What is demonstrated, and what is still proposed.',
+    content: kinosOneDoorContent,
+    author: 'TeamBotics Inc.',
+    tags: ['kinos', 'ai-agents', 'operating-systems', 'human-agency', 'memory'],
+    cover_image_url: '/thumbnails/kinos-one-door.svg',
+    published_at: '2026-12-14T13:18:00-05:00',
+  },
   {
     "id": "static-claude-cannot-save-you",
     "slug": "claude-cannot-save-you",
