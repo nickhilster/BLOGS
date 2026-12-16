@@ -1,0 +1,6 @@
+---
+import '../styles/global.css';
+const { frontmatter } = Astro.props;
+---
+<html lang="en-CA"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{frontmatter.title} | LTB Buddy Blog</title><meta name="description" content={frontmatter.description} /><link rel="alternate" type="application/rss+xml" title="LTB Buddy Blog" href="/rss.xml" /></head>
+<body><header><a href="/">LTB Buddy Blog</a></header><main><p><time datetime={frontmatter.date}>{frontmatter.date}</time> · {frontmatter.author}</p><slot /></main><footer><p>General legal information, not legal advice. <a href="https://ltbbuddy.ca">LTB Buddy</a></p></footer></body></html>
