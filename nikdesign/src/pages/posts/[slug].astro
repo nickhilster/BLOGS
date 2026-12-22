@@ -5,6 +5,7 @@ import PostLayoutDanceFloor from '../../layouts/PostLayoutDanceFloor.astro'
 import PostLayoutEssay from '../../layouts/PostLayoutEssay.astro'
 import PostLayoutDuet from '../../layouts/PostLayoutDuet.astro'
 import PostLayoutHelloWorld from '../../layouts/PostLayoutHelloWorld.astro'
+import PostLayoutInfiniteGame from '../../layouts/PostLayoutInfiniteGame.astro'
 import PostLayoutIdentity from '../../layouts/PostLayoutIdentity.astro'
 import PostLayoutLoveStories from '../../layouts/PostLayoutLoveStories.astro'
 import PostLayoutRevelation from '../../layouts/PostLayoutRevelation.astro'
@@ -21,7 +22,9 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props
 const { Content } = await render(post)
-const Layout = post.slug === 'hello-world'
+const Layout = post.slug === 'the-infinite-game-is-still-made-of-dots'
+  ? PostLayoutInfiniteGame
+  : post.slug === 'hello-world'
   ? PostLayoutHelloWorld
   : post.slug === 'it-takes-a-village'
   ? PostLayoutVillage

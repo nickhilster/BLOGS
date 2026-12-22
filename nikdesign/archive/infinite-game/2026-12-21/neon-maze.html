@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07040e">
+<title>Neon Maze · NikDesign</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;overflow:hidden;background:#07040e}body{display:grid;place-items:center;height:100svh;background:radial-gradient(ellipse at 20% 80%,#23104460,transparent 52%),radial-gradient(ellipse at 82% 16%,#092a4060,transparent 45%),#07040e}main{width:min(94vw,calc(92svh * 31 / 23));aspect-ratio:31/23;position:relative;display:grid;place-items:center}main::before{content:"";position:absolute;inset:4%;border-radius:16px;background:linear-gradient(125deg,#b419f620,#00e9ff20 39%,#f318b528 78%);filter:blur(40px);pointer-events:none}canvas{display:block;width:100%;height:100%;position:relative;touch-action:pan-y} @media(orientation:portrait){main{position:absolute;top:50%;left:50%;width:min(92svh,calc(93vw * 31 / 23));transform:translate(-50%,-50%) rotate(90deg)}}
+</style>
+</head><body><main aria-label="An autonomous original neon maze game: a cyan light collects dots while pink, purple and amber lights pursue it."><canvas id="maze" aria-hidden="true"></canvas></main>
+<script>
+(()=>{
+'use strict';
+const W=31,H=23,N=W*H,canvas=document.getElementById('maze'),ctx=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),R=15,C=11;
+if(!ctx)return;
+let seed=87231;
+function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const grid=new Uint8Array(N),idx=(x,y)=>y*W+x,xy=p=>[p%W,Math.floor(p/W)],node=(x,y)=>idx(x*2+1,y*2+1);
+const nxy=p=>[Math.floor((p%W-1)/2),Math.floor((Math.floor(p/W)-1)/2)];
+const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+for(let y=0;y<C;y++)for(let x=0;x<R;x++)grid[node(x,y)]=1;
+function link(a,b){const [ax,ay]=xy(a),[bx,by]=xy(b);grid[idx((ax+bx)/2,(ay+by)/2)]=1;grid[idx(W-1-(ax+bx)/2,(ay+by)/2)]=1}
+const seen=new Set(),stack=[node(0,0)];seen.add(stack[0]);
+while(stack.length){let p=stack.at(-1),[x,y]=nxy(p),options=dirs.map(([dx,dy])=>[x+dx,y+dy]).filter(([xx,yy])=>xx>=0&&xx<R&&yy>=0&&yy<C).map(([xx,yy])=>node(xx,yy)).filter(q=>!seen.has(q));if(!options.length){stack.pop();continue}const q=options[Math.floor(rng()*options.length)];link(p,q);seen.add(q);stack.push(q)}
+// Symmetric outline and extra loops create fluid pursuit instead of a dead-end labyrinth.
+for(let x=0;x<R-1;x++){link(node(x,0),node(x+1,0));link(node(x,C-1),node(x+1,C-1))}
+for(let y=0;y<C-1;y++){link(node(0,y),node(0,y+1));link(node(R-1,y),node(R-1,y+1))}
+for(let y=0;y<C;y++)for(let x=0;x<R;x++){
+ if(x<R-1&&rng()<.19)link(node(x,y),node(x+1,y));
+ if(y<C-1&&rng()<.19)link(node(x,y),node(x,y+1));
+}
+for(let y=2;y<C-2;y++){if(y%3===2){link(node(6,y),node(7,y));link(node(7,y),node(8,y));}if(y<C-3)link(node(7,y),node(7,y+1))}
+const open=[];const neighbors=Array.from({length:N},()=>[]);
+for(let p=0;p<N;p++)if(grid[p]){open.push(p);const [x,y]=xy(p);for(const [dx,dy] of dirs){let xx=x+dx,yy=y+dy,q=idx(xx,yy);if(xx>=0&&xx<W&&yy>=0&&yy<H&&grid[q])neighbors[p].push(q)}}
+const distances=Array(N);
+for(const p of open){let d=new Int16Array(N).fill(-1),q=[p];d[p]=0;for(let i=0;i<q.length;i++)for(const next of neighbors[q[i]])if(d[next]<0){d[next]=d[q[i]]+1;q.push(next)}distances[p]=d}
+const start=node(7,8),spawns=[node(2,2),node(12,2),node(7,1)];
+let dots=new Uint8Array(N),remaining=0,round=0,captures=0,eaten=0,tick=0,flash=0,resetDelay=0,simTime=0;
+const runner={at:start,to:start,prev:-1,progress:0,speed:5.9,color:'#54faff',tail:[],lastDecision:0};
+const hunters=spawns.map((p,i)=>({at:p,to:p,prev:-1,progress:0,speed:[3.7,3.4,3.25][i],color:['#ff35b8','#a565ff','#ffb83e'][i],tail:[],role:i}));
+const actors=[runner,...hunters],visit=new Float64Array(N),particles=[];
+function populate(){dots.fill(0);remaining=0;for(const p of open){dots[p]=1;remaining++}dots[start]=0;remaining--;for(const p of spawns)if(dots[p]){dots[p]=0;remaining--}visit.fill(-1000)}
+function resetActors(){actors.forEach((a,i)=>{a.at=a.to=i===0?start:spawns[i-1];a.prev=-1;a.progress=0;a.tail=[]});resetDelay=.65}
+function chooseRunner(a){let choices=neighbors[a.at];if(choices.length>1){const nonReverse=choices.filter(p=>p!==a.prev);if(nonReverse.length)choices=nonReverse}
+let best=-Infinity,target=choices[0];for(const q of choices){const danger=Math.min(...hunters.map(h=>Math.min(distances[q][h.at],distances[q][h.to])));let near=Infinity;
+ for(const p of open)if(dots[p]&&distances[q][p]<near)near=distances[q][p];
+ const safety=Math.min(danger,8),recent=Math.max(0,10-(simTime-visit[q]));
+ const score=(dots[q]?9:0)-near*1.35+safety*.85-(danger<4?(4-danger)*8:0)-recent*.28+rng()*.6;
+ if(score>best){best=score;target=q}}
+return target}
+function chooseHunter(a){let choices=neighbors[a.at];if(choices.length>1){const nonReverse=choices.filter(p=>p!==a.prev);if(nonReverse.length)choices=nonReverse}
+ let target=runner.to;if(a.role===1){const n=neighbors[target].filter(q=>q!==runner.at);if(n.length)target=n[(round+Math.floor(simTime/5))%n.length]}
+ if(a.role===2&&Math.floor(simTime/5)%3===0)target=open[Math.floor(rng()*open.length)];
+ let best=Infinity,pick=choices[0];for(const q of choices){const score=distances[q][target]+rng()*(a.role===2?5:1.8);if(score<best){best=score;pick=q}}return pick}
+function position(a){const [x,y]=xy(a.at),[xx,yy]=xy(a.to);return [x+.5+(xx-x)*a.progress,y+.5+(yy-y)*a.progress]}
+function scatter(x,y,color,count){for(let i=0;i<count;i++){let t=rng()*Math.PI*2,v=1.2+rng()*2.6;particles.push({x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v,life:.45+rng()*.6,color})}if(particles.length>150)particles.splice(0,particles.length-150)}
+function stepActor(a,dt){let travel=a.speed*dt;while(travel>1e-7){if(a.to===a.at){a.to=a===runner?chooseRunner(a):chooseHunter(a);a.progress=0;if(a.to===undefined)throw new Error('Disconnected actor');}
+ const move=Math.min(travel,1-a.progress);a.progress+=move;travel-=move;
+ if(a.progress>=1-1e-7){a.prev=a.at;a.at=a.to;a.progress=0;if(a===runner){visit[a.at]=simTime;if(dots[a.at]){dots[a.at]=0;remaining--;eaten++;const [x,y]=position(a);scatter(x,y,'#ffe2a4',3)}}}
+ }
+ const pos=position(a);a.tail.unshift(pos);if(a.tail.length>12)a.tail.pop();
+}
+function step(dt){simTime+=dt;tick++;flash=Math.max(0,flash-dt);for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.life<=0)particles.splice(i,1)}
+ if(resetDelay>0){resetDelay-=dt;return}
+ if(remaining===0){round++;populate();resetActors();return}
+ for(const a of actors)stepActor(a,dt);
+ let [x,y]=position(runner);for(const h of hunters){const [hx,hy]=position(h);if(Math.hypot(x-hx,y-hy)<.58){captures++;scatter(x,y,'#54faff',28);flash=.45;resetActors();break}}
+}
+populate();resetActors();
+let dpr=1,cw=1,ch=1,scale=1,ox=0,oy=0,background=document.createElement('canvas'),bctx=background.getContext('2d');
+function mazePath(){const path=new Path2D();for(const p of open){let [x,y]=xy(p);for(const [dx,dy] of dirs){const xx=x+dx,yy=y+dy;if(xx>=0&&xx<W&&yy>=0&&yy<H&&grid[idx(xx,yy)])continue;if(dx===1){path.moveTo(x+.92,y+.08);path.lineTo(x+.92,y+.92)}else if(dx===-1){path.moveTo(x+.08,y+.08);path.lineTo(x+.08,y+.92)}else if(dy===1){path.moveTo(x+.08,y+.92);path.lineTo(x+.92,y+.92)}else{path.moveTo(x+.08,y+.08);path.lineTo(x+.92,y+.08)}}}return path}
+function renderBackground(){background.width=canvas.width;background.height=canvas.height;const c=bctx;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,cw,ch);c.translate(ox,oy);c.scale(scale,scale);
+ const floor=c.createLinearGradient(0,0,W,H);floor.addColorStop(0,'#160d29');floor.addColorStop(.46,'#0a2031');floor.addColorStop(1,'#22102a');c.fillStyle=floor;c.fillRect(0,0,W,H);
+ // Everything outside traversable tiles is ink; no copied arcade sprites or layout.
+ c.fillStyle='#080615';for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!grid[idx(x,y)])c.fillRect(x,y,1.015,1.015);
+ for(const p of open){const [x,y]=xy(p);c.fillStyle='#e6e4ff08';c.fillRect(x+.14,y+.14,.72,.72)}
+ const neon=c.createLinearGradient(0,0,W,H);neon.addColorStop(0,'#b83cff');neon.addColorStop(.28,'#6a5dff');neon.addColorStop(.48,'#27eaff');neon.addColorStop(.7,'#685dff');neon.addColorStop(1,'#f323b9');
+ const path=mazePath();c.lineCap='round';c.lineJoin='round';c.strokeStyle=neon;c.shadowColor='#715fff';c.shadowBlur=scale*.36; c.globalAlpha=.22;c.lineWidth=.22;c.stroke(path);c.globalAlpha=.55;c.shadowBlur=scale*.14;c.lineWidth=.095;c.stroke(path);c.globalAlpha=.95;c.shadowBlur=0;c.lineWidth=.04;c.stroke(path);
+ c.strokeStyle='#7157c47d';c.lineWidth=.045;c.strokeRect(.23,.23,W-.46,H-.46);
+}
+function resize(){cw=canvas.clientWidth;ch=canvas.clientHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);scale=Math.min(cw/W,ch/H);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;renderBackground();render()}
+new ResizeObserver(resize).observe(canvas);
+function orb(x,y,r,color,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=scale*.46;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore()}
+function render(){if(!scale||!cw)return;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(background,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.translate(ox,oy);ctx.scale(scale,scale);
+ // Small, warm-white points make the remaining paths easy to read.
+ for(const p of open)if(dots[p]){let [x,y]=xy(p);const special=(x%8===1&&y%8===1);orb(x+.5,y+.5,special?.093:.057,special?'#ffd580':'#ffedbd',special?.98:.84)}
+ for(const p of particles)orb(p.x,p.y,.025+Math.min(.09,p.life*.09),p.color,Math.min(1,p.life*1.6));
+ // Distinct abstract light forms: the collector is a ring/diamond; pursuers are rotating angular glyphs.
+ for(const a of actors){const [x,y]=position(a);for(let i=a.tail.length-1;i>=0;i-=2){const [xx,yy]=a.tail[i];orb(xx,yy,.04+(1-i/12)*.095,a.color,(1-i/12)*.32)}
+ ctx.save();ctx.translate(x,y);ctx.shadowColor=a.color;ctx.shadowBlur=scale*.62;ctx.lineWidth=.078;ctx.strokeStyle=a.color;
+ if(a===runner){ctx.beginPath();ctx.arc(0,0,.29,0,Math.PI*2);ctx.stroke();ctx.rotate(Math.PI/4+simTime*.8);ctx.fillStyle='#e8ffff';ctx.fillRect(-.125,-.125,.25,.25);ctx.rotate(-Math.PI/4-simTime*.8);ctx.strokeStyle='#b6fdff76';ctx.lineWidth=.025;ctx.beginPath();ctx.arc(0,0,.39,0,Math.PI*2);ctx.stroke()}
+ else{ctx.rotate(simTime*(a.role===1?-.9:.8)+a.role*1.4);ctx.beginPath();const sides=[3,4,6][a.role];for(let i=0;i<sides;i++){const angle=i*2*Math.PI/sides-Math.PI/2;const px=Math.cos(angle)*.31,py=Math.sin(angle)*.31;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}ctx.closePath();ctx.stroke();ctx.fillStyle=a.color;ctx.beginPath();ctx.arc(0,0,.10,0,Math.PI*2);ctx.fill()}
+ ctx.restore()}
+}
+let frame=0,last=0,acc=0;const FIXED=1/60;
+function loop(now){frame=0;if(document.hidden||reduced.matches)return;const dt=last?Math.min(.09,(now-last)/1000):0;last=now;acc+=dt;while(acc>=FIXED){step(FIXED);acc-=FIXED}render();frame=requestAnimationFrame(loop)}
+function sync(){cancelAnimationFrame(frame);frame=0;last=0;acc=0;if(!document.hidden&&!reduced.matches)frame=requestAnimationFrame(loop);else render()}
+document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);
+resize();sync();
+if(new URLSearchParams(location.search).has('qa'))window.__mazeQA={state:()=>({connected:open.every(p=>distances[start][p]>=0),open:open.length,remaining,round,captures,eaten,tick,positions:actors.map(position),valid:actors.every(a=>grid[a.at]&&grid[a.to])}),advance:(seconds)=>{for(let i=0;i<Math.floor(seconds*60);i++)step(FIXED);render()}};
+})();
+</script></body></html>
