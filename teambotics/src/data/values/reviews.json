@@ -114,15 +114,15 @@
     ]
   },
   "claude-cannot-save-you": {
-    "sha256": "db65f5955da2aec659d44875747128cc1243ffd73ceae87354518c3a56180529",
+    "sha256": "198b3c754f3effdb04a578c2a81a423421fcb344efc708f379cc8c5683f2d594",
     "outcome": "principles-unchanged",
-    "note": "Argues for provider-replaceable workflows, independently measured outcomes, organizational ownership of context and permissions, and AI literacy rather than vendor-specific operational specialization. Reinforces existing workflow, trust and literacy principles without changing their authority.",
+    "note": "Argues for provider-replaceable workflows, independently measured outcomes, organizational ownership of context and permissions, and AI literacy rather than vendor-specific operational specialization. Reinforces existing workflow, trust and literacy principles without changing their authority. Amended 2026-12-29 at Nik's direction: the Black October claim now links the Reuters report of Nov 30, 2026 — the same source cited in Black 2027; no other wording changed, principles assessment unchanged.",
     "evidenceFor": [
       "ai-literacy-is-everyones-job",
       "design-trust-dont-assume-it",
       "treat-the-workflow-as-the-product"
     ],
-    "reviewedAt": "2026-12-11T13:27:00.000Z"
+    "reviewedAt": "2026-12-29T12:16:15.276Z"
   },
   "context-recovery-agentic-work": {
     "sha256": "40f533c0986d42f7046a4261feb8b92ec2c33df836e024d6ab3e707133a161dc",
