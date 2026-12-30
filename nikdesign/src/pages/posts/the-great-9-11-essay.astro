@@ -1,0 +1,10 @@
+---
+import { getCollection, render } from 'astro:content'
+import PostLayoutEssay from '../../layouts/PostLayoutEssay.astro'
+
+const post = (await getCollection('posts')).find((entry) => entry.slug === 'the-great-9-11')
+if (!post) throw new Error('The Great 9/11 essay is missing from the posts collection')
+const { Content } = await render(post)
+---
+
+<PostLayoutEssay post={post} Content={Content} />

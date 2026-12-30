@@ -37,12 +37,20 @@ async function inspect(site) {
           if (!response.headers.get('content-type')?.includes('text/markdown')) failures.push(`${target.pathname}: not text/markdown`);
           const page = await response.text();
           if (page.length < 50) failures.push(`${target.pathname}: short Markdown response`);
-          const htmlPath = target.pathname.slice(0, -3);
+          const declaredCanonical = page.match(/^\*\*Canonical URL:\*\*\s+(https?:\/\/\S+)/m)?.[1]
+            ?? page.match(/^Canonical page:\s+(https?:\/\/\S+)/m)?.[1];
+          const htmlUrl = new URL(declaredCanonical ?? target.pathname.slice(0, -3), site.canonical);
+          if (htmlUrl.origin !== site.canonical) failures.push(`${target.pathname}: external canonical HTML URL`);
+          const htmlPath = htmlUrl.pathname;
           const htmlResponse = await fetch(new URL(htmlPath, site.preview));
           if (htmlResponse.status !== 200) failures.push(`${htmlPath}: HTTP ${htmlResponse.status}`);
           else {
             html++;
+            if (!htmlResponse.headers.get('content-type')?.includes('text/html')) failures.push(`${htmlPath}: not text/html`);
             const htmlBody = await htmlResponse.text();
+            const canonicalHref = htmlBody.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/i)?.[1];
+            const canonicalPath = canonicalHref ? new URL(canonicalHref, site.canonical).pathname.replace(/\/$/, '') : null;
+            if (canonicalPath !== htmlPath.replace(/\/$/, '')) failures.push(`${htmlPath}: missing or mismatched HTML canonical link`);
             const markdownTitle = page.match(/^# (.+)$/m)?.[1];
             const htmlTitle = htmlBody.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]
               ?.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");

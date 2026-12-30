@@ -4,6 +4,7 @@ import '../styles/values.css'
 import { getThemeByKey } from '../lib/themes'
 import { loadValuesDoc } from '../lib/values'
 import { getCollection } from 'astro:content'
+import { postHtmlPath } from '../lib/postRoutes'
 
 const valuesDoc = loadValuesDoc()
 
@@ -70,7 +71,7 @@ function formatDate(iso: string) {
               <span class="value-card__evidence-label">Grounded in</span>
               <div class="value-card__evidence-links">
                 {item.evidencePostSlugs.map((slug) => (
-                  <a href={`/posts/${slug}`}>{postTitleBySlug.get(slug) ?? prettifySlug(slug)}</a>
+                  <a href={postHtmlPath(slug)}>{postTitleBySlug.get(slug) ?? prettifySlug(slug)}</a>
                 ))}
               </div>
             </div>
