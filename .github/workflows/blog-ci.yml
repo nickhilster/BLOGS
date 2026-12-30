@@ -45,4 +45,7 @@ jobs:
           fi
           node --test teambotics/scripts/values.test.mjs
           node teambotics/scripts/values.mjs check "$([ -f "$RUNNER_TEMP/tbw-base-reviews.json" ] && echo "$RUNNER_TEMP/tbw-base-reviews.json" || true)"
+      - name: Verify TeamBotics thumbnails
+        if: matrix.blog == 'teambotics'
+        run: node scripts/verify-thumbnails.mjs
       - run: npm run build

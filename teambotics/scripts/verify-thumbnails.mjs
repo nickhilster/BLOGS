@@ -21,10 +21,10 @@ const dataFiles = [
 const posts = [];
 for (const rel of dataFiles) {
   const text = await readFile(path.join(root, rel), "utf8");
-  for (const chunk of text.split(/\{\s*id:/)) {
-    const slug = chunk.match(/slug:\s*'([^']+)'/)?.[1];
+  for (const chunk of text.split(/\{\s*["']?id["']?\s*:/)) {
+    const slug = chunk.match(/["']?slug["']?\s*:\s*["']([^"']+)["']/)?.[1];
     if (!slug) continue;
-    const cover = chunk.match(/cover_image_url:\s*(null|'[^']+')/)?.[1] ?? "null";
+    const cover = chunk.match(/["']?cover_image_url["']?\s*:\s*(null|["'][^"']+["'])/)?.[1] ?? "null";
     posts.push({ slug, cover: cover === "null" ? null : cover.slice(1, -1) });
   }
 }

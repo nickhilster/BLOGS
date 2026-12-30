@@ -1643,7 +1643,7 @@ export const staticBlogPosts: StaticBlogPost[] = [
       "cybersecurity",
       "applied-ai"
     ],
-    "cover_image_url": null,
+    "cover_image_url": "/thumbnails/claude-cannot-save-you.svg",
     "published_at": "2026-12-11T08:27:00-05:00"
   },
   {

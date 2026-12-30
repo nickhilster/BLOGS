@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Claude Cannot Save You">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07050f"/>
+      <stop offset="100%" stop-color="#0b0920"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="blend" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="80%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+    <clipPath id="clip"><rect width="640" height="360"/></clipPath>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <ellipse cx="560" cy="85" rx="150" ry="110" fill="#ec4899" fill-opacity="0.08" filter="url(#blur)" clip-path="url(#clip)"/>
+  <!-- Signature mark: an institutional structure with a broken connection -->
+  <g fill="none" stroke="#ec4899" stroke-width="1.5" stroke-opacity="0.5" stroke-linejoin="round">
+    <path d="M451 118 L506 88 L561 118 Z" fill="#8b5cf6" fill-opacity="0.14"/>
+    <path d="M458 126 H554 M456 180 H556 M450 188 H562"/>
+    <path d="M470 128 V174 M485 128 V174 M527 128 V174 M542 128 V174"/>
+    <path d="M506 127 V145 L499 154 M511 159 L506 174" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="506" cy="109" r="5" fill="#ec4899" fill-opacity="0.8" stroke="none"/>
+  </g>
+  <rect x="48" y="60" width="4" height="240" rx="2" fill="url(#accent)" fill-opacity="0.35"/>
+  <rect x="62" y="68" width="142" height="22" rx="11" fill="#ec4899" fill-opacity="0.1" stroke="#ec4899" stroke-width="0.75" stroke-opacity="0.4"/>
+  <text x="133" y="83" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10" font-weight="600" letter-spacing="2" fill="#fbcfe8" fill-opacity="0.92">ENTERPRISE AI</text>
+  <text x="62" y="148" font-family="ui-sans-serif,system-ui,sans-serif" font-size="48" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1">Claude Cannot</text>
+  <text x="62" y="206" font-family="ui-sans-serif,system-ui,sans-serif" font-size="48" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1">Save You.</text>
+  <rect x="62" y="214" width="280" height="4" rx="2" fill="url(#accent)" fill-opacity="0.7"/>
+  <text x="62" y="250" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" fill="#94a3b8">Own the system. Rent the intelligence.</text>
+  <text x="62" y="320" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="2.5" fill="#ec4899" fill-opacity="0.55">TEAMBOTICS</text>
+  <rect x="48" y="335" width="544" height="1" rx="0.5" fill="url(#blend)" fill-opacity="0.12"/>
+</svg>
