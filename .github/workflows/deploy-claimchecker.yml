@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, legion]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       VERCEL_ORG_ID: team_OWwjnhbor7MbYnw2kUlbr28r
