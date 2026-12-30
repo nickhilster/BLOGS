@@ -34,7 +34,7 @@ const year = new Date().getFullYear()
     {markdownAlternate && (
       <link rel="alternate" type="text/markdown" title={`${title} (agent-readable markdown)`} href={markdownAlternate} />
     )}
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
     <script is:inline>document.documentElement.classList.add('js-motion')</script>
   </head>
   <body class={theme.bodyClass} style={identityStyleVars}>

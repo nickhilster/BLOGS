@@ -16,7 +16,7 @@ const canonical = new URL(`/posts/${post.slug}/`, Astro.site ?? 'https://blog.ni
 <link rel="canonical" href={canonical} />
 <link rel="icon" href="/favicon.ico" />
 <link rel="alternate" type="text/markdown" title={`${title} (agent-readable markdown)`} href={`/posts/${post.slug}.md`} />
-<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+<link rel="describedby" href="/llms.txt" type="text/plain" />
 <meta property="og:title" content={post.data.title} />
 <meta property="og:description" content={post.data.description} />
 <meta property="og:url" content={canonical} />
