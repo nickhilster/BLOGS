@@ -14,7 +14,7 @@ import PostLayoutVillage from '../../layouts/PostLayoutVillage.astro'
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts')
-  return posts.map((post) => ({
+  return posts.filter((post) => post.slug !== 'the-great-9-11').map((post) => ({
     params: { slug: post.slug },
     props: { post },
   }))

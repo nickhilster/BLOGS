@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { getCollection } from 'astro:content'
 import { loadValuesDoc } from '../lib/values'
+import { postHtmlPath } from '../lib/postRoutes'
 
 function prettifySlug(slug: string) {
   return slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
@@ -51,7 +52,7 @@ export const GET: APIRoute = async () => {
       const links = item.evidencePostSlugs
         .map((slug) => {
           const title = postTitleBySlug.get(slug) ?? prettifySlug(slug)
-          return `[${title}](https://blog.nikdesign.ca/posts/${slug})`
+          return `[${title}](https://blog.nikdesign.ca${postHtmlPath(slug)})`
         })
         .join(', ')
       lines.push(`Grounded in: ${links}`)
