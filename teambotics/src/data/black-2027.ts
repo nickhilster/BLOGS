@@ -291,57 +291,34 @@ We must now consider the possibility of criminals hacking into our lives.
 
 ---
 
-## 07. The enterprise software paradox
+## 07. Rent the security. Own the business logic.
 
-Imagine a company renting thousands of rooms in a mansion.
+Imagine renting thousands of rooms in a massive estate. You pay specialists to understand the landlord's plumbing, hire consultants to move the furniture, and pay extra fees every time you want to unlock a closet or connect two hallways. Eventually, your daily operations are dictated entirely by the landlord's floor plan.
 
-It hires specialists who understand the landlord's plumbing. It pays consultants to rearrange the furniture. It purchases permission to renovate. It adapts its daily operations to the architectural decisions of the property owner.
+For decades, buying sprawling enterprise software was the rational choice. Building from scratch required massive engineering teams, and maintaining underlying infrastructure was expensive. Major enterprise platforms solved real operational headaches.
 
-At what point does building its own mansion become economically sensible?
+Today, that equation has flipped—not because companies should rebuild giant platforms from scratch, but because they only need to build the narrow slice of the workflow their business actually uses.
 
-For decades, companies had good reasons to purchase enterprise software rather than build it.
+### The SaaS add-on trap
 
-Software development was expensive. Specialized talent was difficult to acquire. Maintaining infrastructure was a considerable undertaking.
+Enterprise vendors rarely lock you in with their core product alone. They capture margins on the add-ons: per-seat licensing tiers, API rate increases, AI copilots, and extra modules required just to make basic workflows talk to each other.
 
-Salesforce, Microsoft, Workday and other enterprise platforms solved genuine economic and operational problems.
+Worse, every third-party add-on expands your attack surface. When attackers [compromised OAuth tokens tied to a widely used third-party integration in August 2025](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift), the breach rippled across major enterprise customer environments without anyone ever exploiting the core platform's code.
 
-But the economics of software development are changing.
+Shared ecosystems create correlated risk. When one popular connector fails, everyone connected to it bleeds.
 
-**A retailer does not necessarily need to build a Salesforce competitor. It needs to build the portion of Salesforce that its own business actually uses.**
+### Split the architecture
 
-That is an entirely different proposition.
+The modern build-versus-buy decision isn't all-or-nothing. A small, focused internal team can easily build and maintain custom operational software if they draw a hard line between commodity defense and proprietary workflows:
 
-Enterprise platforms are extensively engineered systems. Their reliability, regulatory support, transactional consistency and operational scale represent genuine engineering achievements.
+- **Rent the cybersecurity and plumbing:** Do not build your own identity provider, encryption layer, secrets manager, or threat monitoring. Rent those from dedicated security specialists whose entire business depends on defending against zero-day exploits and maintaining continuous updates.
+- **Own the business logic and data:** Keep your data models, approval rules, and frontline interfaces in-house. A small team maintaining a lean, single-tenant application doesn't need to support ten thousand edge cases for other companies—only the exact rules your organization runs on.
 
-But engineering complexity should not be confused with product intelligence.
+Owning a narrow application reduces maintenance overhead while eliminating the vendor add-on tax. You still need disciplined patching and real engineering ownership—an unmaintained internal tool is just as dangerous as a bloated vendor integration.
 
-An administrative system can store a fraudulent employee record with perfect consistency.
+But when you rent hardened security perimeters and own a small, isolated codebase, you shrink the blast radius to a footprint a small team can actually defend.
 
-Data integrity is not factual integrity.
-
-Organizations should reassess whether the increasingly elaborate software they purchase is delivering capabilities they genuinely require or preserving administrative processes that deserve to be redesigned.
-
-### Concentration is a security risk
-
-In August 2025, [Google Threat Intelligence documented widespread data theft involving Salesforce customer environments](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift).
-
-The incident involved compromised OAuth tokens associated with Salesloft Drift, a third-party application.
-
-It was not an exploitation of Salesforce's core platform.
-
-That distinction matters because it demonstrates precisely how interconnected enterprise ecosystems create correlated exposure across organizations.
-
-A compromise of one widely used integration can potentially affect numerous otherwise unrelated businesses.
-
-Independent applications are not inherently more secure. A poorly maintained internal application could be considerably more vulnerable than a mature enterprise platform.
-
-But independently controlled systems can reduce shared exposure when they are properly designed, maintained and isolated.
-
-We are not advocating that every organization reinvent databases, cryptography or authentication protocols.
-
-We are advocating that organizations reconsider which parts of their technological estate they should own.
-
-**Own the business logic. Control the data. Reuse the engineering.**
+**Rent the security. Own the logic. Control the data.**
 
 ---
 

@@ -85,14 +85,14 @@
     ]
   },
   "black-2027": {
-    "sha256": "28e7d6d476405a3e5d143f475b7fa7c40df3e8cf7aac5b1efedbd5715ddb0060",
-    "reviewedAt": "2026-12-10T21:41:54.543Z",
+    "sha256": "2d344041ed6349da8293191f022769776e6d98ae78651460396ca215ad618854",
     "outcome": "principles-unchanged",
-    "note": "Uses a cybersecurity risk scenario to argue for stronger trust boundaries and safeguards that survive identity replication while presenting new classifications and regulatory thresholds as proposals, not adopted principles..",
+    "note": "Uses a cybersecurity risk scenario to argue for stronger trust boundaries and safeguards that survive identity replication while presenting new classifications and regulatory thresholds as proposals, not adopted principles.. Amended 2026-12-30 at Nik's direction: section 07 replaced ('The enterprise software paradox' -> 'Rent the security. Own the business logic.') with his supplied text — SaaS add-on tax and correlated-risk framing; closing mantra now 'Rent the security. Own the logic. Control the data.'",
     "evidenceFor": [
       "design-trust-dont-assume-it",
       "safety-must-outlast-technological-limitations"
-    ]
+    ],
+    "reviewedAt": "2026-12-31T03:42:07.504Z"
   },
   "certifications-now-have-a-half-life": {
     "sha256": "50c103c2bd3b558d43684ff45a2d5ca7a2072f8a6c964a9e79cfc75a2d74f880",
