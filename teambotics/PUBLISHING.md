@@ -10,6 +10,10 @@
 4. `npm run test:values && npm run build`. Include the publication and review receipts in **one** PR. Branch CI and the serialized TeamBotics deploy both check all reviewed digests and removal receipts. An identical receipt is a no-op. After the first cutover, the default production trigger remains a push to main. The publish workflow verifies the actual deployed bodies, HTML, Markdown, structured API, and evidence links. It does not invoke an LLM, poll, push to another repo, or redeploy on failure.
 5. If the closed PR or deployed blog changes organizational authority (intro, titles, principles, guidance, descriptions, playbook, or principle membership), ordinary publication refuses it even if Git has already landed it. After Nik explicitly approves that exact authority revision, Nik can dispatch the **main** workflow with `approved_authority_digest` set to the digest in the error. GitHub checks the initiating and triggering login. A routine new post can never silently activate a still-unapproved authority change by accident. Keep changes to release gates themselves under the same owner review.
 
+## Pre-flight
+
+Before any new post is published, confirm the values page hero introduction (the `intro` in `src/data/values/principles.json`) is formal in language and tone. Conversational or informal rewrites of the introduction do not ship. A release that changes the introduction is an authority change and follows the approval path in step 5 of the normal workflow.
+
 ## Preview, rollout and recovery
 
 - Verify an isolated Astro blog preview and a Next website preview configured with server-side `VALUES_BLOG_ORIGIN` set to that Astro origin. Run `node scripts/verify-values.mjs BLOG_PREVIEW SITE_PREVIEW` from `teambotics/`. This compares full API JSON plus HTML/Markdown principles, exact revision, the corpus index, evidence, and all public Markdown bodies. Test the Next API directly; a Vercel success badge or HTTP 200 is not enough.
