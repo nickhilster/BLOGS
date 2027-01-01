@@ -1,0 +1,630 @@
+---
+const title = 'Warehouse Demons — Case Study | NikDesign'
+const description =
+  'A LinkedIn banner that became a six-minute music video. Androids in the crowd, one human DJ, and the full production record: brief, image, loop, beat-cut, provenance.'
+const canonicalURL = 'https://nikdesign.ca/warehouse-demons'
+const ogImage = 'https://nikdesign.ca/warehouse-demons/pano-3x1.png'
+const ytEmbed = 'https://www.youtube-nocookie.com/embed/GBLf140mkWs'
+const ytWatch = 'https://www.youtube.com/watch?v=GBLf140mkWs'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --void: #07030d;
+        --void-2: #0d0618;
+        --magenta: #ff2bd1;
+        --cyan: #29e6ff;
+        --violet: #7c3aed;
+        --lime: #cafd06;
+        --ink: #f3efff;
+        --dim: #a99fd0;
+        --scroll: 0;
+        --vel: 0;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--void);
+        color: var(--ink);
+        font-family: 'Figtree', system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      ::selection { background: var(--magenta); color: #fff; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+      /* ---------- the rig: lasers + haze, driven by scroll ---------- */
+      .rig {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        overflow: hidden;
+      }
+      .rig .booth {
+        position: absolute; top: -6vh; left: 50%;
+        width: 34vmin; height: 12vmin; transform: translateX(-50%);
+        background: radial-gradient(ellipse at 50% 100%, rgba(124,58,237,.55), transparent 70%);
+        filter: blur(6px);
+      }
+      .beam {
+        position: absolute; top: -10vh; left: 50%;
+        width: 2px; height: 130vmax;
+        transform-origin: top center;
+        opacity: .5; mix-blend-mode: screen;
+      }
+      .beam.b1 { background: linear-gradient(to bottom, var(--magenta), transparent 75%); transform: translateX(-50%) rotate(calc(-38deg + var(--scroll) * 30deg)); }
+      .beam.b2 { background: linear-gradient(to bottom, var(--cyan), transparent 75%); transform: translateX(-50%) rotate(calc(38deg - var(--scroll) * 30deg)); }
+      .beam.b3 { background: linear-gradient(to bottom, var(--violet), transparent 80%); transform: translateX(-50%) rotate(calc(-16deg + var(--scroll) * 52deg)); opacity: .35; }
+      .beam.b4 { background: linear-gradient(to bottom, #ff7ae4, transparent 80%); transform: translateX(-50%) rotate(calc(16deg - var(--scroll) * 52deg)); opacity: .35; }
+      .haze {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(60% 40% at 50% 0%, rgba(124,58,237,.20), transparent 70%),
+          radial-gradient(50% 35% at 15% 70%, rgba(255,43,209,.10), transparent 70%),
+          radial-gradient(50% 35% at 85% 60%, rgba(41,230,255,.10), transparent 70%);
+      }
+      /* track timeline: the whole page is one track, 375.64 s long */
+      .timeline {
+        position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 40;
+        background: rgba(255,255,255,.07);
+      }
+      .timeline .playhead {
+        height: 100%; width: calc(var(--scroll) * 100%);
+        background: linear-gradient(90deg, var(--violet), var(--magenta), var(--cyan));
+        box-shadow: 0 0 12px rgba(255,43,209,.8);
+      }
+      .timeline .drop {
+        position: absolute; top: -3px; width: 10px; height: 10px; border-radius: 50%;
+        background: #2a2140; border: 1px solid rgba(255,255,255,.25);
+        transform: translateX(-50%);
+        transition: background .3s, box-shadow .3s;
+      }
+      .timeline .drop.lit {
+        background: var(--lime); box-shadow: 0 0 14px var(--lime);
+      }
+      /* EQ strip: bars ride scroll velocity */
+      .eq {
+        position: fixed; right: 14px; bottom: 14px; z-index: 40;
+        display: flex; align-items: flex-end; gap: 3px; height: 44px;
+        opacity: .85; pointer-events: none;
+      }
+      .eq i {
+        width: 4px; background: linear-gradient(to top, var(--violet), var(--magenta));
+        border-radius: 2px; height: 12%;
+        transition: height .18s ease-out;
+      }
+      .now-playing {
+        position: fixed; left: 14px; bottom: 14px; z-index: 40;
+        font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--dim);
+        background: rgba(7,3,13,.55); border: 1px solid rgba(255,255,255,.08);
+        padding: 7px 11px; border-radius: 999px; backdrop-filter: blur(6px);
+      }
+      .now-playing b { color: var(--cyan); font-weight: 700; }
+
+      main { position: relative; z-index: 1; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        min-height: 100svh; display: flex; flex-direction: column;
+        justify-content: flex-end; position: relative; overflow: hidden;
+      }
+      .hero .pano {
+        position: absolute; inset: -6% -2%;
+        background: url('/warehouse-demons/pano-3x1.png') center 30% / cover no-repeat;
+        transform: translateY(calc(var(--scroll) * -30px)) scale(1.06);
+        will-change: transform;
+      }
+      .hero .shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(7,3,13,.55), rgba(7,3,13,.05) 40%, rgba(7,3,13,.92) 88%);
+      }
+      .hero .inner { position: relative; padding: 18vh 0 7vh; }
+      .kicker {
+        font-size: 12px; letter-spacing: .34em; text-transform: uppercase;
+        color: var(--cyan); margin: 0 0 14px;
+        text-shadow: 0 0 18px rgba(41,230,255,.7);
+      }
+      h1 {
+        margin: 0; font-weight: 900; line-height: .92;
+        font-size: clamp(52px, 11.5vw, 128px); letter-spacing: -.015em;
+        text-transform: uppercase;
+      }
+      h1 .w1 { color: #fff; text-shadow: 0 0 34px rgba(124,58,237,.9); display: block; }
+      h1 .w2 {
+        display: block;
+        background: linear-gradient(92deg, var(--magenta), #ff7ae4 45%, var(--cyan));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 0 22px rgba(255,43,209,.45));
+      }
+      .hero .sub {
+        max-width: 620px; font-size: clamp(17px, 2.4vw, 21px);
+        color: var(--ink); margin: 20px 0 0; font-weight: 400; line-height: 1.5;
+      }
+      .hero .sub em { color: var(--cyan); font-style: normal; }
+      .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+      .chip {
+        font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+        border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+        padding: 8px 14px; color: var(--ink);
+        background: rgba(7,3,13,.5); backdrop-filter: blur(4px);
+      }
+      .chip b { color: var(--lime); font-weight: 700; }
+      .scroll-cue {
+        margin-top: 5vh; color: var(--dim); font-size: 12px;
+        letter-spacing: .26em; text-transform: uppercase;
+        animation: cue 2.2s ease-in-out infinite;
+      }
+      @keyframes cue { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+      @keyframes beatpulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      .beatdot {
+        display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+        background: var(--magenta); box-shadow: 0 0 12px var(--magenta);
+        animation: beatpulse .4615s linear infinite; vertical-align: middle;
+        margin-right: 8px;
+      }
+
+      /* ---------- sections ---------- */
+      section.chapter { padding: 13vh 0 4vh; position: relative; }
+      .chap-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+      .chap-no {
+        font-size: 13px; color: var(--magenta); letter-spacing: .2em;
+        text-shadow: 0 0 14px rgba(255,43,209,.8);
+      }
+      .chap-date { font-size: 12px; color: var(--dim); letter-spacing: .14em; text-transform: uppercase; }
+      h2 {
+        font-size: clamp(30px, 5.4vw, 52px); font-weight: 800; line-height: 1.04;
+        margin: 0 0 18px; letter-spacing: -.01em;
+      }
+      h2 .glow { color: var(--cyan); text-shadow: 0 0 22px rgba(41,230,255,.55); }
+      p.lede { font-size: clamp(16px, 2.1vw, 19px); line-height: 1.65; color: var(--ink); max-width: 700px; }
+      p.body { font-size: 16px; line-height: 1.7; color: var(--dim); max-width: 700px; }
+      p.body b, p.lede b { color: var(--ink); }
+      blockquote {
+        margin: 30px 0; padding: 22px 26px; max-width: 720px;
+        border-left: 3px solid var(--magenta);
+        background: linear-gradient(90deg, rgba(255,43,209,.10), rgba(124,58,237,.05) 60%, transparent);
+        border-radius: 0 14px 14px 0;
+        font-size: clamp(17px, 2.3vw, 21px); line-height: 1.55; font-weight: 500;
+      }
+      blockquote .who {
+        display: block; margin-top: 12px; font-size: 12px; letter-spacing: .16em;
+        text-transform: uppercase; color: var(--dim); font-weight: 400;
+      }
+      blockquote.neon-c { border-left-color: var(--cyan); background: linear-gradient(90deg, rgba(41,230,255,.10), rgba(124,58,237,.05) 60%, transparent); }
+
+      .frame {
+        border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
+        overflow: hidden; background: var(--void-2);
+        box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(124,58,237,.12), 0 0 44px rgba(124,58,237,.14);
+      }
+      .frame img, .frame video { display: block; width: 100%; height: auto; }
+      .frame figcaption {
+        padding: 13px 18px; font-size: 13px; color: var(--dim); line-height: 1.55;
+        border-top: 1px solid rgba(255,255,255,.08);
+      }
+      .frame figcaption b { color: var(--ink); }
+      .video-shell {
+        position: relative; border-radius: 18px; padding: 2px;
+        background: linear-gradient(120deg, var(--magenta), var(--violet), var(--cyan));
+        box-shadow: 0 0 54px rgba(255,43,209,.28), 0 30px 80px rgba(0,0,0,.6);
+      }
+      .video-shell .ratio { position: relative; padding-top: 56.25%; border-radius: 16px; overflow: hidden; background: #000; }
+      .video-shell iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+      /* crowd cast chips */
+      .cast { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 6px; }
+      .cast span {
+        font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+        padding: 9px 15px; border-radius: 999px; cursor: default;
+        border: 1px solid rgba(255,255,255,.16); color: var(--dim);
+        transition: all .25s ease; background: rgba(255,255,255,.03);
+      }
+      .cast span:hover, .cast span.lit {
+        color: #fff; border-color: var(--cyan);
+        box-shadow: 0 0 18px rgba(41,230,255,.45), inset 0 0 12px rgba(41,230,255,.15);
+        transform: translateY(-2px);
+      }
+      .cast span.hero-logo { border-color: rgba(255,43,209,.55); color: var(--ink); }
+      .cast span.hero-logo:hover { border-color: var(--magenta); box-shadow: 0 0 18px rgba(255,43,209,.5), inset 0 0 12px rgba(255,43,209,.18); }
+
+      /* numbers strip */
+      .numbers {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 14px; margin: 34px 0 8px;
+      }
+      .num {
+        border: 1px solid rgba(255,255,255,.12); border-radius: 14px;
+        padding: 18px 16px; background: rgba(13,6,24,.72);
+      }
+      .num .v { font-size: 34px; font-weight: 900; line-height: 1; color: #fff; }
+      .num .v i { font-style: normal; color: var(--magenta); }
+      .num .k { margin-top: 8px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); line-height: 1.5; }
+
+      /* provenance chain */
+      .chain { margin: 30px 0 6px; border-left: 2px solid rgba(124,58,237,.5); padding-left: 0; list-style: none; }
+      .chain li { position: relative; padding: 0 0 26px 30px; }
+      .chain li::before {
+        content: ''; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px;
+        border-radius: 50%; background: var(--void); border: 2px solid var(--violet);
+        transition: all .3s;
+      }
+      .chain li.lit::before { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 16px var(--lime); }
+      .chain .when { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+      .chain .what { font-size: 16.5px; line-height: 1.6; color: var(--ink); margin-top: 4px; max-width: 680px; }
+      .chain .what span { color: var(--dim); }
+
+      /* credits */
+      .credits {
+        margin: 36px 0 0; border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+        background: rgba(13,6,24,.72); overflow: hidden;
+      }
+      .credits table { width: 100%; border-collapse: collapse; }
+      .credits td { padding: 14px 18px; font-size: 15px; vertical-align: top; border-top: 1px solid rgba(255,255,255,.07); }
+      .credits tr:first-child td { border-top: 0; }
+      .credits td.role { color: var(--dim); letter-spacing: .06em; width: 46%; }
+      .credits td.name { color: var(--ink); font-weight: 600; }
+      .credits a { color: var(--cyan); text-decoration: none; border-bottom: 1px dotted rgba(41,230,255,.5); }
+
+      footer { padding: 10vh 0 12vh; text-align: center; color: var(--dim); }
+      footer .sig { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
+      footer a { color: var(--cyan); text-decoration: none; }
+
+      /* reveal on scroll */
+      .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+      .rv.in { opacity: 1; transform: none; }
+
+      @media (max-width: 640px) {
+        .eq { display: none; }
+        .credits td.role { width: 52%; }
+        .credits td { padding: 12px 13px; font-size: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .beam, .beatdot, .scroll-cue { animation: none !important; }
+        .rv { opacity: 1; transform: none; transition: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rig" aria-hidden="true">
+      <div class="haze"></div>
+      <div class="beam b1"></div><div class="beam b2"></div>
+      <div class="beam b3"></div><div class="beam b4"></div>
+      <div class="booth"></div>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <div class="playhead"></div>
+      <span class="drop" data-at="0.195" style="left:19.5%" title="The biggest drop — 73.4 s"></span>
+    </div>
+    <div class="now-playing mono" aria-hidden="true">Now playing — <b id="np">The Brief</b></div>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <main>
+      <!-- HERO -->
+      <header class="hero" data-np="Warehouse Demons">
+        <div class="pano"></div>
+        <div class="shade"></div>
+        <div class="wrap inner">
+          <p class="kicker"><span class="beatdot"></span>Sublume Records — Case Study</p>
+          <h1><span class="w1">Warehouse</span><span class="w2">Demons</span></h1>
+          <p class="sub">
+            It started as a LinkedIn banner. It ended as a six-minute music video:
+            a warehouse full of androids, product logos on their backpacks,
+            and <em>one human DJ</em> playing to all of them.
+          </p>
+          <div class="chips">
+            <span class="chip">Runtime <b>6:19</b></span>
+            <span class="chip">Tempo <b>130 BPM</b></span>
+            <span class="chip">Drops <b>7</b></span>
+            <span class="chip">Camera angles <b>5</b></span>
+            <span class="chip">Human DJs <b>1</b></span>
+          </div>
+          <p class="scroll-cue">Scroll — the floor fills in</p>
+        </div>
+      </header>
+
+      <!-- THE FILM -->
+      <section class="chapter wrap" data-np="The Film">
+        <div class="rv">
+          <div class="chap-head"><span class="chap-no mono">▶ PLAY</span><span class="chap-date">The finished video — YouTube, Sublume Records</span></div>
+          <h2>Watch the <span class="glow">demons</span> dance</h2>
+        </div>
+        <div class="video-shell rv">
+          <div class="ratio">
+            <iframe
+              src={ytEmbed}
+              title="Warehouse Demons — official video"
+              loading="lazy"
+              allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <p class="body rv" style="margin-top:16px">
+          “Warehouse Demons” by SoftCollapse, directed and produced as a human–AI
+          collaboration in Toronto, December 2026. Watch it on
+          <a href={ytWatch} style="color:var(--cyan)">YouTube</a> — then scroll for
+          how it was actually made.
+        </p>
+      </section>
+
+      <!-- 01 THE BRIEF -->
+      <section class="chapter wrap" data-np="01 — The Brief">
+        <div class="rv">
+          <div class="chap-head"><span class="chap-no mono">01</span><span class="chap-date">Dec 5, 2026 — 7:49 AM, Toronto</span></div>
+          <h2>A banner walks into <span class="glow">a rave</span></h2>
+          <p class="lede">
+            Nikhil needed a LinkedIn profile banner — something “tech + art + design.”
+            What he described to David (ChatGPT) instead was a party:
+          </p>
+          <blockquote>
+            “Make it look like a DJ — playing a show with agents in the crowd all
+            interconnected at the party — use tech hardware and techno party
+            visuals mixed together. No text on this one.”
+            <span class="who">Nikhil Khedkar — the brief, Dec 5, 7:49 AM</span>
+          </blockquote>
+          <p class="body">
+            The direction tightened over the next twenty minutes: the DJ far away,
+            facing the crowd, working a wall of screens instead of a controller.
+            A 45-degree elevated camera. The crowd <b>entirely androids</b>, the
+            nearest ones seen from behind — and on their backpacks, the logos of
+            the AI tools they run on. Product logos first, company logos as
+            fallback. At 8:08 AM: <b>“Let’s generate.”</b>
+          </p>
+        </div>
+      </section>
+
+      <!-- 02 THE IMAGE -->
+      <section class="chapter wrap" data-np="02 — The Image">
+        <div class="rv">
+          <div class="chap-head"><span class="chap-no mono">02</span><span class="chap-date">Dec 5, 2026 — 8:10 AM</span></div>
+          <h2>Two frames, <span class="glow">the same second</span></h2>
+          <p class="lede">
+            Twelve stills came out of that morning session. The two that matter
+            were generated in the very same second — <b>8:10:03 AM</b> — a 16:9
+            frame and a 3:1 panoramic. The LinkedIn banner everyone saw is a crop
+            of the panoramic. The video you just watched is built on both.
+          </p>
+        </div>
+        <figure class="frame rv" style="margin:28px 0 0">
+          <img src="/warehouse-demons/hero-16x9.png" alt="The 16:9 core image: an android crowd at a neon rave, backpacks carrying AI product logos, facing a distant DJ booth of screens" loading="lazy" />
+          <figcaption><b>The 16:9 original</b> — 1672 × 941, generated by David / ChatGPT, Dec 5, 2026, 8:10:03 AM. Source of the seamless loop.</figcaption>
+        </figure>
+        <div class="rv">
+          <p class="body" style="margin-top:26px">The crowd is a cast list. Hover the backpacks:</p>
+          <div class="cast" id="cast">
+            <span class="hero-logo">ChatGPT — centre</span>
+            <span>Meta</span>
+            <span>Claude</span>
+            <span>GitHub</span>
+            <span>Figma</span>
+            <span>Docker</span>
+            <span>VS Code</span>
+            <span>Instinct</span>
+            <span>DeepSeek</span>
+          </div>
+          <p class="body">
+            ChatGPT holds the centre, flanked by Meta and Claude, with GitHub and
+            Figma promoted to the front row. Two playful detours followed at 8:36 —
+            an android inflating birthday balloons, arriving, as Nikhil put it,
+            “like he is joining in from the 4th dimension.”
+          </p>
+        </div>
+      </section>
+
+      <!-- 03 THE LIVING PHOTOGRAPH -->
+      <section class="chapter wrap" data-np="03 — The Living Photograph">
+        <div class="rv">
+          <div class="chap-head"><span class="chap-no mono">03</span><span class="chap-date">Dec 6, 2026 — morning</span></div>
+          <h2>The <span class="glow">living photograph</span></h2>
+          <p class="lede">
+            The next morning the still had to move. The production brief was a
+            contradiction on purpose: a <b>locked camera</b> and a photograph that
+            is alive — androids dancing independently, lasers pulsing, haze
+            drifting, floor reflections shimmering, and the whole thing looping
+            <b>seamlessly</b>.
+          </p>
+          <p class="body">
+            David ran the first animation experiments in the original chat —
+            two GIF loops before 9:40 AM. Then the production moved to Muse,
+            and the single frame became a nine-second seamless loop at 30 fps:
+            the final second crossfaded into the first, so the rave never ends.
+            It is playing below, exactly as it was made.
+          </p>
+        </div>
+        <figure class="frame rv" style="margin:28px 0 0">
+          <video id="loopvid" src="/warehouse-demons/loop-9s.mp4" muted loop playsinline preload="metadata" aria-label="The nine-second seamless loop of the android rave"></video>
+          <figcaption><b>The seamless loop</b> — 9.000 seconds, 270 frames, no visible seam. The foundation every cut in the film is built from.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 THE CUT -->
+      <section class="chapter wrap" data-np="04 — The Cut">
+        <div class="rv">
+          <div class="chap-head"><span class="chap-no mono">04</span><span class="chap-date">Dec 6, 2026 — by noon</span></div>
+          <h2>Cut on the <span class="glow">grid</span></h2>
+          <p class="lede">
+            The track came first. “Warehouse Demons” was analysed onset by onset:
+            a <b>130 BPM</b> grid — one beat every 0.462 seconds — with
+            <b>seven drops</b> found by energy jumps, the biggest landing at
+            73.4 seconds at 5.3× the level around it. The picture was then cut
+            to the music, never the other way around.
+          </p>
+          <div class="numbers">
+            <div class="num"><div class="v">130<i>.</i></div><div class="k">BPM — the grid every cut answers to</div></div>
+            <div class="num"><div class="v">7</div><div class="k">Drops — the edit’s load-bearing moments</div></div>
+            <div class="num"><div class="v">42</div><div class="k">Segments in the first full-length cut</div></div>
+            <div class="num"><div class="v">8</div><div class="k">Treatments — push-ins, pans, tight crops</div></div>
+            <div class="num"><div class="v">5</div><div class="k">Angles in the final — 4 locked + a 360° pan</div></div>
+            <div class="num"><div class="v">6:19</div><div class="k">Final runtime — one continuous track</div></div>
+          </div>
+          <p class="body">
+            The first cut was one angle and 42 segments. It wasn’t enough — so the
+            panoramic frame became a stage: a master wide, a view from behind the
+            DJ, an overhead, a side wing, and a slow 360° pan across the centre.
+            (A fifth, floor-level camera was cancelled on sight — the perspective
+            risk wasn’t worth it.) Drop sections alternate the behind-DJ push-in
+            and the pan; everything else rides the 16-beat grid. The first render
+            was killed mid-flight by a machine restart; the clean render landed
+            at 11:46 AM.
+          </p>
+          <blockquote class="neon-c">
+            “I’m speechless! 🫂🤖🥁🕺”
+            <span class="who">Nikhil — on the final render, Dec 6, 11:46 AM</span>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 05 PROVENANCE -->
+      <section class="chapter wrap" data-np="05 — Provenance">
+        <div class="rv">
+          <div class="chap-head"><span class="chap-no mono">05</span><span class="chap-date">Verified Dec 31, 2026</span></div>
+          <h2>A creative accident, <span class="glow">properly documented</span></h2>
+          <p class="lede">
+            For three weeks, nobody could say for certain who generated the core
+            image — the record simply hadn’t kept it. On New Year’s Eve the chain
+            was rebuilt from the artifacts themselves: the original conversation
+            was recovered from the saved images’ own metadata, the files were
+            compared pixel by pixel, and a C2PA provenance package was assembled
+            for the whole set.
+          </p>
+        </div>
+        <ul class="chain rv" id="chain">
+          <li><div class="when">Dec 5 — 7:49 AM</div><div class="what">The brief. <span>A LinkedIn banner, described as a rave.</span></div></li>
+          <li><div class="when">Dec 5 — 8:10:03 AM</div><div class="what">Both source images generated, same second, same session. <span>The banner is a crop of the panoramic.</span></div></li>
+          <li><div class="when">Dec 6 — 9:22 AM</div><div class="what">First motion: David’s GIF loop experiments. <span>The WebP re-upload matches the original at 0.9945 pixel correlation.</span></div></li>
+          <li><div class="when">Dec 6 — 11:46 AM</div><div class="what">Full production with Muse: loops, five angles, beat-cut, final render. <span>The panoramic is the final cut’s master-wide source.</span></div></li>
+          <li><div class="when">Dec 31 — 2026</div><div class="what">Provenance closed. <span>Session stamps in the C2PA package independently confirm the generating model session; every asset above is archived with its hashes.</span></div></li>
+        </ul>
+        <div class="credits rv">
+          <table>
+            <tr><td class="role">Concept design, video direction &amp; production orchestration</td><td class="name">Nikhil Khedkar</td></tr>
+            <tr><td class="role">Concept generation</td><td class="name">Sol 6.2 / David (ChatGPT)</td></tr>
+            <tr><td class="role">Original image generation</td><td class="name">David / ChatGPT</td></tr>
+            <tr><td class="role">Video loops, video production &amp; waveform-aligned editing</td><td class="name">Muse</td></tr>
+            <tr><td class="role">Thumbnail design</td><td class="name">Muse</td></tr>
+            <tr><td class="role">Music — “Warehouse Demons”</td><td class="name">Nikhil Khedkar (SoftCollapse) — from the <a href="https://www.youtube.com/watch?v=KI2bgyjfhy4">Falling Sideways</a> EP</td></tr>
+          </table>
+        </div>
+        <blockquote class="rv">
+          “What began as a LinkedIn banner expressing your identity across
+          technology, art and design ended up becoming a six-minute music video.”
+          <span class="who">David — closing the provenance record, Dec 31, 2026</span>
+        </blockquote>
+      </section>
+
+      <footer class="wrap">
+        <p class="sig">Warehouse Demons — Sublume Records · Toronto</p>
+        <p style="font-size:14px">
+          A <a href="https://teambotics.app">TeamBotics</a> production story ·
+          More process work at <a href="https://nikdesign.ca">nikdesign.ca</a>
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var np = document.getElementById('np');
+        var loopvid = document.getElementById('loopvid');
+        var bars = Array.prototype.slice.call(document.querySelectorAll('.eq i'));
+        var lastY = window.scrollY, vel = 0, ticking = false;
+
+        function onScroll() {
+          var max = root.scrollHeight - innerHeight;
+          var p = max > 0 ? window.scrollY / max : 0;
+          root.style.setProperty('--scroll', p.toFixed(4));
+          vel = Math.min(1, Math.abs(window.scrollY - lastY) / 90);
+          lastY = window.scrollY;
+          document.querySelectorAll('.timeline .drop').forEach(function (d) {
+            if (p >= parseFloat(d.getAttribute('data-at'))) d.classList.add('lit');
+          });
+          ticking = false;
+        }
+        addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+        }, { passive: true });
+        onScroll();
+
+        /* EQ bars ride scroll velocity, decay when still */
+        setInterval(function () {
+          vel *= 0.86;
+          bars.forEach(function (b, i) {
+            var base = 10 + 14 * Math.abs(Math.sin(Date.now() / 460 + i * 1.35));
+            var h = Math.min(100, base + vel * 160 * (0.4 + 0.6 * Math.abs(Math.sin(i * 2.1 + Date.now() / 300))));
+            b.style.height = h.toFixed(0) + '%';
+          });
+        }, 120);
+
+        /* reveals + now-playing + chain lighting */
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+
+        var ioNp = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && np) np.textContent = e.target.getAttribute('data-np');
+          });
+        }, { rootMargin: '-38% 0px -55% 0px' });
+        document.querySelectorAll('[data-np]').forEach(function (el) { ioNp.observe(el); });
+
+        var ioChain = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('lit'); });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('.chain li').forEach(function (el) { ioChain.observe(el); });
+
+        /* the living photograph plays only while it is on the floor */
+        if (loopvid) {
+          var ioVid = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { loopvid.play().catch(function () {}); }
+              else { loopvid.pause(); }
+            });
+          }, { threshold: 0.25 });
+          ioVid.observe(loopvid);
+        }
+
+        /* cast chips light in sequence when the crowd arrives */
+        var cast = document.getElementById('cast');
+        if (cast) {
+          var chips = cast.querySelectorAll('span');
+          var ioCast = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              chips.forEach(function (c, i) {
+                setTimeout(function () {
+                  c.classList.add('lit');
+                  setTimeout(function () { c.classList.remove('lit'); }, 650);
+                }, i * 130);
+              });
+              ioCast.disconnect();
+            });
+          }, { threshold: 0.4 });
+          ioCast.observe(cast);
+        }
+      })();
+    </script>
+  </body>
+</html>
